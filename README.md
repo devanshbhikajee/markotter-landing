@@ -10,7 +10,7 @@ Instead of listing features, the page runs the tools on itself. Click or tap the
 
 A few things worth knowing:
 
-- The Chrome Web Store listing is in review, so the install button reads "Coming soon to Chrome" for now.
+- The install button links to the [Chrome Web Store listing](https://chromewebstore.google.com/detail/markotter/iiejicfpeclpeclagjnnkfhhmblolfmp).
 - Chrome extensions can't be installed on a phone, so there the button says "Send to my computer" and opens the share sheet.
 - The site has no analytics, cookies or third-party requests. The extension's privacy policy is at [markotter.app/privacy](https://markotter.app/privacy/).
 - It's a static [Astro](https://astro.build) site hosted on [Vercel](https://vercel.com), built with [Claude Code](https://claude.com/claude-code). The brand rules are in [`brand/GUIDE.md`](brand/GUIDE.md).

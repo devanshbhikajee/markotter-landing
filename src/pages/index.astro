@@ -11,9 +11,9 @@ const description =
 // Absolute URLs need the domain: set `site` in astro.config.mjs and canonical, og:url and the
 // absolute og:image appear. Until then they are left out rather than pointing somewhere wrong.
 const site = Astro.site;
-// The Chrome Web Store listing. Until it exists the desktop button reads "Coming soon to Chrome"
-// and isn't a link; set this at launch and it becomes "Add to Chrome".
-const storeUrl: string | null = null;
+// The Chrome Web Store listing. Set to null and the desktop button reads "Coming soon to Chrome"
+// and isn't a link; with a URL it is "Add to Chrome".
+const storeUrl: string | null = 'https://chromewebstore.google.com/detail/markotter/iiejicfpeclpeclagjnnkfhhmblolfmp';
 const absolute = (path: string) => (site ? new URL(path, site).href : path);
 const structuredData = {
   '@context': 'https://schema.org',
