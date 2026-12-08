@@ -1,0 +1,1431 @@
+---
+// The brand sheet: live specimens of brand/tokens.css and brand/components.css.
+// astro.config.mjs serves it at /brand/ under `npm run dev` only; it is not part of the built site.
+import '../../brand/tokens.css';
+import '../../brand/base.css';
+import '../../brand/components.css';
+import sprite from '../../brand/sprite.svg?url';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Markotter brand sheet</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/assets/favicon.png" />
+    <style is:global>
+      /* The sheet's own layout. Everything it shows comes from tokens.css and components.css. */
+      .sheet {
+        position: relative;
+        z-index: var(--z-page);
+        width: min(1200px, 100%);
+        margin-inline: auto;
+        padding: var(--space-7) var(--gutter) var(--space-8);
+      }
+      .masthead {
+        display: grid;
+        gap: var(--space-4);
+        padding-bottom: var(--space-6);
+      }
+      .masthead h1 {
+        margin-top: var(--space-6);
+        font-size: clamp(44px, 7vw, 84px);
+        font-weight: 800;
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+      }
+      .masthead p {
+        max-width: 38em;
+        font-size: var(--type-lead);
+        line-height: var(--leading-lead);
+        color: var(--text-soft);
+      }
+      code,
+      .mono {
+        font-family: var(--font-value);
+        font-size: 0.86em;
+      }
+      nav.index {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 calc(var(--gutter) * -1);
+        padding: var(--space-3) var(--gutter);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        font: 600 var(--type-label) / 1 var(--font-report);
+      }
+      nav.index a {
+        padding: 8px 12px;
+        border-radius: var(--radius-round);
+        background: var(--surface-tag);
+        box-shadow: var(--shadow-tag);
+        text-decoration: none;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: var(--space-6);
+        padding: var(--space-7) 0;
+        border-top: 1px solid var(--ink-hair);
+        scroll-margin-top: 56px;
+      }
+      section > header h2 {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: var(--tracking-title);
+      }
+      section > header small {
+        display: block;
+        margin-bottom: var(--space-2);
+        font: 600 var(--type-meta) / 1 var(--font-value);
+        color: var(--text-soft);
+      }
+      section > header p {
+        margin-top: var(--space-3);
+        font-size: var(--type-note);
+        line-height: 1.45;
+        color: var(--text-soft);
+      }
+      .stack {
+        display: grid;
+        gap: var(--space-5);
+        min-width: 0;
+      }
+      .card {
+        padding: var(--space-5);
+        border-radius: var(--radius-l);
+        background: var(--surface-tag);
+        box-shadow: var(--shadow-card);
+        min-width: 0;
+      }
+      .card.white {
+        background: var(--surface-card);
+      }
+      .card.water {
+        background: var(--bg);
+        box-shadow: inset 0 0 0 1px var(--ink-hair);
+      }
+      .card h3 {
+        margin: 0 0 var(--space-3);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card p,
+      .card li {
+        font-size: 15.5px;
+        line-height: 1.45;
+      }
+      .card ul {
+        margin: 0;
+        padding-left: 1.1em;
+      }
+      .report {
+        font-family: var(--font-report);
+        font-variation-settings: normal;
+      }
+      .note {
+        font: 500 var(--type-label) / 1.45 var(--font-report);
+        font-variation-settings: normal;
+        color: var(--text-soft);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: var(--space-5);
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: var(--space-4);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font: 500 var(--type-label) / 1.4 var(--font-report);
+        font-variation-settings: normal;
+      }
+      th,
+      td {
+        padding: 9px 10px 9px 0;
+        border-bottom: 1px solid var(--ink-hair);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 650;
+        color: var(--text-soft);
+      }
+      .scroll-x {
+        overflow-x: auto;
+      }
+
+      /* Colour */
+      .family h3 {
+        margin-bottom: var(--space-3);
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+        gap: var(--space-3);
+      }
+      .swatch {
+        overflow: hidden;
+        border-radius: var(--radius-m);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-tag);
+        font: 500 var(--type-meta) / 1.35 var(--font-report);
+        font-variation-settings: normal;
+      }
+      .swatch i {
+        display: block;
+        height: 64px;
+        background: var(--v);
+        box-shadow: inset 0 -1px 0 var(--ink-hair);
+      }
+      .swatch div {
+        padding: 8px 10px 10px;
+      }
+      .swatch b {
+        display: block;
+        font-weight: 650;
+      }
+      .swatch code {
+        color: var(--text-card);
+      }
+      .pair {
+        display: inline-grid;
+        place-items: center;
+        min-width: 92px;
+        padding: 6px 10px;
+        border-radius: var(--radius-s);
+        font-weight: 600;
+        box-shadow: inset 0 0 0 1px var(--ink-hair);
+      }
+      .verdict {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: var(--radius-round);
+        font: 650 var(--type-meta) / 1.2 var(--font-report);
+      }
+      .verdict.pass {
+        background: #dff2ea;
+        color: var(--signal-pass);
+      }
+      .verdict.fail {
+        background: #fbe5e1;
+        color: var(--signal-fail);
+      }
+
+      /* Type */
+      .specimen {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: var(--space-4);
+        align-items: baseline;
+        padding: var(--space-4) 0;
+        border-bottom: 1px solid var(--ink-hair);
+      }
+      .specimen:last-child {
+        border-bottom: 0;
+      }
+      .specimen .meta {
+        font: 500 var(--type-meta) / 1.45 var(--font-report);
+        font-variation-settings: normal;
+        color: var(--text-soft);
+      }
+      .specimen .meta b {
+        display: block;
+        color: var(--text);
+        font-weight: 650;
+      }
+      .t-display {
+        font-size: clamp(40px, 6vw, 76px);
+        font-weight: 800;
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+      }
+      .t-cue {
+        font-size: var(--type-cue);
+        font-weight: 800;
+        letter-spacing: var(--tracking-title);
+        rotate: -3deg;
+        width: fit-content;
+      }
+      .t-brand {
+        font-size: var(--type-brand);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .t-lead {
+        font-size: 21px;
+        line-height: var(--leading-lead);
+        color: var(--text-soft);
+      }
+      .t-note {
+        font-size: var(--type-note);
+        color: var(--text-soft);
+      }
+      .t-card {
+        font: 500 var(--type-card-title) / 1.3 var(--font-report);
+        color: var(--signal-link);
+      }
+      .t-label {
+        font: 500 var(--type-label) / var(--leading-label) var(--font-report);
+      }
+      .t-label b {
+        font-weight: 650;
+      }
+      .t-meta {
+        font: 500 var(--type-meta) / 1.3 var(--font-report);
+        color: var(--text-card);
+      }
+      .t-value {
+        font: 600 var(--type-value) / 1 var(--font-value);
+      }
+      .face {
+        display: grid;
+        gap: var(--space-2);
+      }
+      .face .big {
+        font-size: 64px;
+        line-height: 1;
+      }
+
+      /* Space, radius, elevation */
+      .space-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: 6px;
+        font: 500 var(--type-meta) / 1 var(--font-report);
+      }
+      .space-row i {
+        display: block;
+        height: 14px;
+        width: var(--w);
+        border-radius: 3px;
+        background: var(--accent);
+      }
+      .radii {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+      }
+      .radii div {
+        display: grid;
+        place-items: end start;
+        width: 104px;
+        height: 76px;
+        padding: 8px;
+        border-radius: var(--r);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-tag);
+        font: 500 var(--type-meta) / 1.3 var(--font-report);
+      }
+      .elev {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: var(--space-5);
+        padding: var(--space-5);
+        border-radius: var(--radius-l);
+        background: var(--bg);
+      }
+      .elev div {
+        display: grid;
+        place-items: center;
+        height: 90px;
+        border-radius: var(--radius-l);
+        background: var(--surface-tag);
+        font: 600 var(--type-label) / 1.3 var(--font-report);
+        text-align: center;
+      }
+
+      /* Motion */
+      .track {
+        position: relative;
+        height: 28px;
+        margin: 4px 0 var(--space-3);
+        border-radius: var(--radius-round);
+        background: var(--surface-card);
+        box-shadow: inset 0 0 0 1px var(--ink-hair);
+      }
+      .track i {
+        position: absolute;
+        left: 4px;
+        top: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 2px var(--paper-white);
+      }
+      .play .track i {
+        left: calc(100% - 24px);
+        transition: left var(--d) var(--e);
+      }
+      .timeline {
+        display: flex;
+        gap: 3px;
+        margin: var(--space-3) 0 var(--space-2);
+        font: 600 var(--type-meta) / 1.2 var(--font-report);
+      }
+      .timeline div {
+        flex: var(--ms) 0 0;
+        min-width: 0;
+        padding: 8px;
+        border-radius: var(--radius-s);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-tag);
+      }
+      .timeline small {
+        display: block;
+        font-weight: 500;
+        color: var(--text-card);
+      }
+
+      /* Layout */
+      .measure {
+        height: 150px;
+        border-radius: var(--radius-l);
+        background:
+          linear-gradient(var(--ink-grid) 1px, transparent 1px) 0 0 / 100% var(--grid-measure),
+          linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px) 0 0 / var(--grid-measure) 100%,
+          var(--bg);
+        box-shadow: inset 0 0 0 1px var(--ink-hair);
+      }
+
+      /* Components */
+      .stage {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-5);
+        min-height: 120px;
+        padding: var(--space-5);
+        border-radius: var(--radius-l);
+        background: var(--bg);
+        box-shadow: inset 0 0 0 1px var(--ink-hair);
+        overflow: hidden;
+      }
+      .stage.grid-bg {
+        background:
+          linear-gradient(var(--ink-grid) 1px, transparent 1px) 0 0 / 100% var(--grid-measure),
+          linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px) 0 0 / var(--grid-measure) 100%,
+          var(--bg);
+      }
+      .spec {
+        margin-top: var(--space-3);
+      }
+      .spec p {
+        font-size: 15px;
+      }
+      .spec .note {
+        margin-top: 6px;
+      }
+      .felt.is-hover {
+        transform: translateY(-1px);
+        box-shadow: var(--felt-shadow-hover);
+      }
+      .felt.is-press {
+        transform: translateY(3px);
+        box-shadow: var(--felt-shadow-press);
+      }
+      .felt.is-focus {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .state {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+        font: 500 var(--type-meta) / 1 var(--font-report);
+        color: var(--text-soft);
+      }
+      .pins {
+        display: grid;
+        gap: 28px;
+        padding-left: 14px;
+      }
+      .pins .pin.flip {
+        justify-self: start;
+        margin-left: 80px;
+      }
+      .outline-demo {
+        position: relative;
+        margin-top: 44px;
+        padding: 4px 8px;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+      .loupe-demo {
+        position: relative;
+        width: 140px;
+        height: 150px;
+      }
+      .loupe-demo .loupe {
+        position: absolute;
+        left: 70px;
+        top: 62px;
+      }
+      .seo-demo {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: var(--space-5);
+        align-items: start;
+      }
+      .seo-demo h3 {
+        grid-column: 1 / -1;
+      }
+      .seo-demo .seo {
+        width: 380px;
+      }
+      .seo-demo .spec {
+        margin-top: 0;
+      }
+      .cue-demo {
+        position: relative;
+        width: 100%;
+        min-height: 230px;
+      }
+      .cue-demo .cue {
+        position: absolute;
+        left: 8px;
+        top: 20px;
+      }
+      .cue-demo img {
+        position: absolute;
+        right: 6%;
+        bottom: -37px; /* 19% of 193px, the same crop the page uses */
+        width: 150px;
+      }
+      .replay {
+        justify-self: start;
+        padding: 9px 14px;
+        border: 0;
+        border-radius: var(--radius-round);
+        background: var(--text);
+        color: var(--surface-tag);
+        font: 600 var(--type-label) / 1 var(--font-report);
+      }
+
+      /* Otter */
+      .otters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: var(--space-5);
+      }
+      .frame {
+        position: relative;
+        height: 260px;
+        border-radius: var(--radius-l);
+        background: var(--bg);
+        box-shadow: inset 0 0 0 1px var(--ink-hair);
+        overflow: hidden;
+      }
+      .frame .wave {
+        position: absolute;
+        left: 50%;
+        bottom: 16px;
+        width: 172px;
+        translate: -50% 0;
+      }
+      .frame .line {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        border-top: 1.5px dashed var(--signal-fail);
+        font: 650 11px/1 var(--font-report);
+        color: var(--signal-fail);
+      }
+      .frame .line span {
+        position: absolute;
+        right: 0;
+        top: -15px;
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: var(--surface-tag);
+      }
+      .frame .ledge {
+        position: absolute;
+        left: 50%;
+        bottom: 70px;
+        width: 200px;
+        translate: -50% 0;
+      }
+      .frame .ledge img {
+        width: 160px;
+        margin: 0 auto -6px;
+        position: relative;
+        z-index: 1;
+      }
+      .frame .ledge div {
+        height: 60px;
+        border-radius: var(--radius-m);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-card);
+      }
+      .frame .mark {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .clear {
+        position: relative;
+        padding: 14px;
+        outline: 1.5px dashed var(--ink-outline);
+        outline-offset: 0;
+      }
+      .sizes {
+        display: flex;
+        align-items: end;
+        gap: var(--space-4);
+        margin-top: var(--space-3);
+        font: 500 var(--type-meta) / 1.3 var(--font-report);
+      }
+      .sizes figure {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        margin: 0;
+      }
+      .donts {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: var(--space-3);
+      }
+      .dont {
+        position: relative;
+        display: grid;
+        grid-template-rows: 120px auto;
+        overflow: hidden;
+        border-radius: var(--radius-m);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-tag);
+      }
+      .dont .well {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .dont .well img {
+        width: 92px;
+      }
+      .dont p {
+        padding: 8px 10px 10px;
+        font: 500 var(--type-meta) / 1.35 var(--font-report);
+      }
+      .dont p b {
+        color: var(--signal-fail);
+      }
+      .bubble {
+        position: absolute;
+        right: 10px;
+        top: 12px;
+        padding: 5px 8px;
+        border-radius: 10px;
+        background: var(--surface-card);
+        font: 600 11px/1 var(--font-report);
+      }
+
+      /* Icons */
+      .glyphs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--space-3);
+      }
+      .glyph {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        padding: var(--space-4) 6px;
+        border-radius: var(--radius-m);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-tag);
+        font: 500 var(--type-meta) / 1.3 var(--font-report);
+        text-align: center;
+      }
+      .glyph .row {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+      .controls div {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        width: 72px;
+        padding: 12px 4px;
+        border-radius: var(--radius-m);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-tag);
+        font: 500 11px/1.2 var(--font-report);
+      }
+      .controls .ico {
+        width: 20px;
+        height: 20px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: end;
+        gap: var(--space-5);
+        font: 500 var(--type-meta) / 1.3 var(--font-report);
+      }
+      .toolbar figure {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        margin: 0;
+      }
+
+      /* Voice */
+      .voice td:first-child {
+        color: var(--signal-fail);
+        text-decoration: line-through;
+        text-decoration-color: rgba(156, 55, 44, 0.4);
+      }
+      .voice td:nth-child(2) {
+        font-weight: 650;
+      }
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: var(--space-4);
+      }
+      .rules div b {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 18px;
+      }
+
+      .ok {
+        color: var(--signal-pass);
+        font-weight: 650;
+      }
+      .no {
+        color: var(--signal-fail);
+        font-weight: 650;
+      }
+
+      @media (max-width: 860px) {
+        section {
+          grid-template-columns: 1fr;
+          gap: var(--space-4);
+        }
+        .specimen {
+          grid-template-columns: 1fr;
+        }
+        .glyphs {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+        .seo-demo {
+          grid-template-columns: 1fr;
+        }
+        .seo-demo .seo {
+          width: 100%;
+        }
+        .seo-demo .stage {
+          padding: var(--space-3);
+        }
+        .seo-demo .seo li {
+          grid-template-columns: 14px 6em 1fr;
+          gap: 5px;
+        }
+        /* Long tags wrap inside the specimen box instead of being cut off. */
+        .stage .tag {
+          flex-wrap: wrap;
+          max-width: 100%;
+          white-space: normal;
+        }
+        .stage .tag code {
+          overflow-wrap: anywhere;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <header class="masthead">
+        <a class="brand" href="/"><img src="/assets/otter-peek-small.webp" alt="" width="44" height="31" /><span>Markotter</span></a>
+        <h1>Brand sheet</h1>
+        <p>
+          Everything the landing page, the Chrome Web Store listing and the launch images are built from. The values
+          live in <code>brand/tokens.css</code>; the components in <code>brand/components.css</code>; the rules in
+          <code>brand/GUIDE.md</code>.
+        </p>
+      </header>
+
+      <nav class="index" aria-label="Sections">
+        <a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#motion">Motion</a
+        ><a href="#layout">Layout</a><a href="#components">Components</a><a href="#otter">Otter</a
+        ><a href="#icons">Icons</a><a href="#voice">Voice</a>
+      </nav>
+
+      <!-- ===================== Colour ===================== -->
+      <section id="colour">
+        <header>
+          <small>01</small>
+          <h2>Colour</h2>
+          <p>Water for the page, fur for the otter and the button. Paper is the extension's own UI. One orange, never a second accent.</p>
+        </header>
+        <div class="stack">
+          <div class="card family">
+            <h3>Water</h3>
+            <div class="swatches" data-swatches="water-foam water-tide water-current water-deep water-ink"></div>
+          </div>
+          <div class="card family">
+            <h3>Fur</h3>
+            <div class="swatches" data-swatches="fur-cream fur-peach fur-tile fur-pale fur-light fur-orange fur-ember fur-rust fur-umber"></div>
+          </div>
+          <div class="card family">
+            <h3>Paper and signals</h3>
+            <div class="swatches" data-swatches="paper paper-white paper-soft paper-line paper-muted paper-graphite paper-ink signal-pass signal-fail signal-link"></div>
+          </div>
+          <div class="card white">
+            <h3>Contrast pairs</h3>
+            <p class="note" style="margin-bottom: 10px">
+              Worked out on this page from the live tokens. Text needs 4.5:1; large text, focus rings and control edges
+              need 3:1. The last rows are pairs we never use, kept here so nobody reaches for them.
+            </p>
+            <div class="scroll-x"><table id="pairs"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Type ===================== -->
+      <section id="type">
+        <header>
+          <small>02</small>
+          <h2>Type</h2>
+          <p>Fraunces is Markotter talking. Bricolage Grotesque is a tool reporting. Monospace is a value you can copy.</p>
+        </header>
+        <div class="stack">
+          <div class="grid2">
+            <div class="card face">
+              <span class="big" style="font-weight: 800">Aa</span>
+              <b>Fraunces</b>
+              <p class="note">Weights 400, 700, 800. The SOFT axis is set to 100 everywhere, which rounds the serifs to match the felt.</p>
+            </div>
+            <div class="card face report">
+              <span class="big" style="font-weight: 600">Aa</span>
+              <b>Bricolage Grotesque</b>
+              <p class="note">Weights 500 and 650, at 12 to 16px. Only on things a tool reports: tags, cards, labels.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="specimen">
+              <div class="t-display">Handy marketing tools</div>
+              <div class="meta"><b>Display · --type-display</b>Fraunces 800, 40–76px fluid, leading 1.03, tracking −0.035em. One per screen.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-cue">Click the otter</div>
+              <div class="meta"><b>Cue · --type-cue</b>Fraunces 800, 26px, tilted −5°. Only for the click cue.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-brand">Markotter</div>
+              <div class="meta"><b>Wordmark · --type-brand</b>Fraunces 700, 23px, tracking −0.025em. Always beside Peek.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-lead">A color picker, font finder, SEO check, UTM builder and QR code maker.</div>
+              <div class="meta"><b>Lead · --type-lead</b>Fraunces 400, 17–21px fluid, leading 1.42, in --text-soft.</div>
+            </div>
+            <div class="specimen">
+              <div><span class="felt" style="pointer-events: none">Add to Chrome</span></div>
+              <div class="meta"><b>Button · --type-button</b>Fraunces 700, 19px, on felt only.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-note">No account. No tracking.</div>
+              <div class="meta"><b>Note · --type-note</b>Fraunces 400, 15.5px. Reassurance and hints beside a control.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-card">Markotter: handy marketing tools in one Chrome extension</div>
+              <div class="meta"><b>Card title · --type-card-title</b>Bricolage 500, 16px. Search-result title only, in link blue.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-label"><b>Font finder</b> Fraunces, weight 800, 76px</div>
+              <div class="meta"><b>Label · --type-label</b>Bricolage 500, tool names 650, 13.5px.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-meta">https://markotter.com › chrome-extension</div>
+              <div class="meta"><b>Meta · --type-meta</b>Bricolage 500, 12px. Addresses, captions. The smallest text we set.</div>
+            </div>
+            <div class="specimen">
+              <div class="t-value">?utm_source=newsletter&amp;utm_medium=email</div>
+              <div class="meta"><b>Value · --type-value</b>System monospace 600, 12.5px. Hex codes, links, anything copyable.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Space, radius, elevation ===================== -->
+      <section id="space">
+        <header>
+          <small>03</small>
+          <h2>Space, corners, depth</h2>
+          <p>A 4px base. Three corner sizes. A hairline and one soft shadow, never a hard drop.</p>
+        </header>
+        <div class="stack">
+          <div class="grid2">
+            <div class="card" id="spaces">
+              <h3>Space</h3>
+            </div>
+            <div class="card">
+              <h3>Corners</h3>
+              <div class="radii">
+                <div style="--r: var(--radius-s)">s · 6px<br />outlines, chips</div>
+                <div style="--r: var(--radius-m)">m · 10px<br />tags, QR tile</div>
+                <div style="--r: var(--radius-l)">l · 16px<br />cards, felt</div>
+                <div style="--r: var(--radius-round)">round<br />pills, dots</div>
+              </div>
+              <p class="note" style="margin-top: 14px">Nested corners subtract the gap: the felt's stitch sits 5px in, so its radius is 16 − 5 = 11px.</p>
+            </div>
+          </div>
+          <div class="elev">
+            <div style="box-shadow: var(--shadow-tag)">--shadow-tag</div>
+            <div style="box-shadow: var(--shadow-card); background: var(--surface-card)">--shadow-card</div>
+            <div style="box-shadow: var(--shadow-lift); background: var(--surface-card)">--shadow-lift<br />magnifier only</div>
+            <div style="box-shadow: var(--felt-shadow); background: var(--grain), linear-gradient(var(--felt-top), var(--felt-bottom)); background-blend-mode: soft-light, normal; color: var(--felt-ink)">--felt-shadow</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Motion ===================== -->
+      <section id="motion">
+        <header>
+          <small>04</small>
+          <h2>Motion</h2>
+          <p>Every movement is a tool doing its job, at a pace you can read. Nothing loops. Reduced motion shows the finished state at once.</p>
+        </header>
+        <div class="stack">
+          <div class="card" id="easings">
+            <h3>Easings and durations</h3>
+            <div class="report">
+              <div><b>--ease-spring</b> · <span class="note">things arriving: tags, pins, the otter's hop. --dur-settle 450ms.</span></div>
+              <div class="track" style="--d: var(--dur-settle); --e: var(--ease-spring)"><i></i></div>
+              <div><b>--ease-glide</b> · <span class="note">things revealing: outlines, the folding card, the felt on hover (140ms).</span></div>
+              <div class="track" style="--d: 500ms; --e: var(--ease-glide)"><i></i></div>
+              <div><b>--ease-travel</b> · <span class="note">things moving between places: the magnifier. --dur-travel 460ms.</span></div>
+              <div class="track" style="--d: var(--dur-travel); --e: var(--ease-travel)"><i></i></div>
+            </div>
+            <button class="replay" type="button" id="play-ease">Play</button>
+            <table style="margin-top: 18px">
+              <tr><th>Token</th><th>Value</th><th>Used for</th></tr>
+              <tr><td>--dur-press</td><td>90ms</td><td>the magnifier dipping as it picks</td></tr>
+              <tr><td>--dur-hover</td><td>140ms</td><td>felt button hover and press</td></tr>
+              <tr><td>--dur-fade</td><td>220ms</td><td>opacity changes, the cue fading out</td></tr>
+              <tr><td>--dur-settle</td><td>450ms</td><td>a tag or pin settling into place</td></tr>
+              <tr><td>--dur-travel</td><td>460ms</td><td>the magnifier moving to the next spot</td></tr>
+              <tr><td>--dur-sweep</td><td>800ms</td><td>the scan line crossing the page once</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h3>The X-ray sequence</h3>
+            <p class="note">One tool at a time, in the order the page names them. Each step runs long enough to read: text types at about 45 characters a second, and numbers count up over 400ms. The whole run is about 8.3 seconds and never repeats on its own.</p>
+            <div class="timeline">
+              <div style="--ms: 2580">Color picker<small>2.6s · 3 picks</small></div>
+              <div style="--ms: 1440">Font finder<small>1.4s</small></div>
+              <div style="--ms: 1740">SEO check<small>1.7s</small></div>
+              <div style="--ms: 1510">UTM builder<small>1.5s</small></div>
+              <div style="--ms: 1000">QR code<small>1.0s</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Layout ===================== -->
+      <section id="layout">
+        <header>
+          <small>05</small>
+          <h2>Layout</h2>
+          <p>Every page fits one screen, on every device. No document scrolling.</p>
+        </header>
+        <div class="stack">
+          <div class="grid2">
+            <div class="card">
+              <h3>Screens</h3>
+              <table>
+                <tr><th>Screen</th><th>Rule</th><th>Layout</th></tr>
+                <tr><td>Phone</td><td>≤ 700px wide</td><td>Stacked. Icons stand in for tool names.</td></tr>
+                <tr><td>Tablet, portrait</td><td>> 700px, portrait</td><td>Pitch on top, otter low right, results between.</td></tr>
+                <tr><td>Tablet, landscape</td><td>701–1180px, landscape</td><td>Desktop layout; cue sits above the otter.</td></tr>
+                <tr><td>Desktop</td><td>> 1180px</td><td>Pitch left, otter right. Content max 1560px.</td></tr>
+              </table>
+              <p class="note" style="margin-top: 12px">The button follows the device, not the width: phones and tablets get "Send to my computer", Chromebooks and desktops get "Add to Chrome". "Click" or "Tap" follows the pointer.</p>
+            </div>
+            <div class="card">
+              <h3>Grid</h3>
+              <p class="note" style="margin-bottom: 12px">Edges: <code>--gutter</code>, 18–44px. The 32px measuring grid appears when the tools switch on, and is the layout grid for Store and launch images.</p>
+              <div class="measure"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Components ===================== -->
+      <section id="components">
+        <header>
+          <small>06</small>
+          <h2>Components</h2>
+          <p>Shown at rest. Each one does a real job on the page; none is decoration.</p>
+          <button class="replay" type="button" id="replay" style="margin-top: 16px">Replay entrances</button>
+        </header>
+        <div class="stack reports-target">
+          <div class="card">
+            <h3>Felt button</h3>
+            <div class="stage">
+              <div class="state"><a class="felt" href="#components">Add to Chrome</a>rest</div>
+              <div class="state"><span class="felt is-hover">Add to Chrome</span>hover</div>
+              <div class="state"><span class="felt is-press">Add to Chrome</span>pressed</div>
+              <div class="state"><span class="felt is-focus">Add to Chrome</span>focus</div>
+              <div class="state"><span class="felt">Send to my computer</span>phones, tablets</div>
+            </div>
+            <div class="spec">
+              <p>The only tactile control, and the only one in orange. One per screen. A real link to the Web Store, never "coming soon".</p>
+              <p class="note">Tokens: --felt-top, --felt-bottom, --felt-lip, --felt-ink, --felt-stitch, --felt-shadow*, --radius-l, --type-button. Text is 6.1:1 or better on both ends of the gradient.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tags</h3>
+            <div class="stage grid-bg" style="flex-direction: column; align-items: flex-start; gap: 14px">
+              <span class="tag" data-in><svg><use href={`${sprite}#g-font`} /></svg><b>Font finder</b>Fraunces, weight 800, 76px</span>
+              <span class="tag" data-in><svg><use href={`${sprite}#g-utm`} /></svg><b>UTM builder</b><code>?utm_source=<em>newsletter</em>&amp;utm_medium=<em>email</em></code></span>
+              <span class="tag" data-in><svg><use href={`${sprite}#g-seo`} /></svg><svg class="ico" style="width: 14px; height: 14px; stroke-width: 2; color: var(--signal-pass)"><use href={`${sprite}#i-check`} /></svg>4 of 4</span>
+            </div>
+            <div class="spec">
+              <p>What a tool reports: glyph, tool name in 650, then the value. On phones the glyph stands in for the name.</p>
+              <p class="note">Foam on water, --radius-m, --shadow-tag. UTM values Markotter wrote are in --accent-text; hex values stay in ink.</p>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>Pins</h3>
+              <div class="stage grid-bg">
+                <div class="pins">
+                  <div class="pin" data-in style="--c: #f3600a"><span class="tag"><svg><use href={`${sprite}#g-color`} /></svg><b>Color picker</b><code>#F3600A</code></span></div>
+                  <div class="pin flip" data-in style="--c: #f8a556"><span class="tag"><code>#F8A556</code></span></div>
+                  <div class="pin far" data-in style="--c: #f48b42"><span class="tag"><code>#F48B42</code></span></div>
+                </div>
+              </div>
+              <div class="spec">
+                <p>A colour picked from a real spot, with its hex. The dot sits exactly on the spot. On a control, the tag moves out past its outline on a short leader.</p>
+                <p class="note">Ring: 3px white, 1.5px --ink-outline. The first pin in a run carries the tool name.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Outline</h3>
+              <div class="stage grid-bg">
+                <div class="box is-in is-tagged outline-demo" data-in-box>
+                  <i class="edge"></i><span class="tag"><svg><use href={`${sprite}#g-font`} /></svg><b>Font finder</b>Fraunces, weight 800, 34px</span>Handy marketing tools
+                </div>
+              </div>
+              <div class="spec">
+                <p>The element a tool read, outlined the way an inspector does: 1.5px dashed, flashing orange once as it is read.</p>
+                <p class="note">Tag above by default; right or below where there is more room.</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>Magnifier</h3>
+              <div class="stage" style="justify-content: center">
+                <div class="loupe-demo">
+                  <div class="loupe"><canvas id="lens" width="216" height="216"></canvas><code id="lens-hex">#F3600A</code></div>
+                </div>
+              </div>
+              <div class="spec">
+                <p>Nine by nine real pixels from under its centre; the middle cell is outlined. The hex is the average of the middle nine.</p>
+                <p class="note">108px (88px on phones), 4px white ring, --shadow-lift. Travels on --ease-travel.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>QR tile</h3>
+              <div class="stage grid-bg" style="justify-content: center">
+                <div class="qr" data-in id="qr-demo"></div>
+              </div>
+              <div class="spec">
+                <p>A real, scannable code for the tagged link. It fills in finder corners first, then the rest in seven batches.</p>
+                <p class="note">104px (84px on phones), white, --radius-m, --shadow-card, 7px quiet zone.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card seo-demo">
+            <h3>Search-result card</h3>
+            <div class="stage grid-bg">
+              <div class="seo" data-in>
+                <p class="seo-head"><svg><use href={`${sprite}#g-seo`} /></svg>SEO check</p>
+                <div class="seo-site"><img src="/assets/favicon.png" alt="" /><span><b>Markotter</b><small>https://markotter.com</small></span></div>
+                <p class="seo-title">Markotter: handy marketing tools in one Chrome extension</p>
+                <p class="seo-desc">A color picker, font finder, SEO check, UTM builder and QR code maker in one Chrome extension. No account, no tracking.</p>
+                <ul>
+                  <li data-in><svg class="ico"><use href={`${sprite}#i-check`} /></svg><span class="k">Title</span><span><b>55</b> characters</span></li>
+                  <li data-in><svg class="ico"><use href={`${sprite}#i-check`} /></svg><span class="k">Description</span><span><b>119</b> characters</span></li>
+                  <li data-in><svg class="ico"><use href={`${sprite}#i-check`} /></svg><span class="k">H1</span><span>1 on the page</span></li>
+                  <li data-in class="is-off"><svg class="ico"><use href={`${sprite}#i-close`} /></svg><span class="k">Alt text</span><span>2 images missing it</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="spec">
+              <p>The page as a search engine would list it, then the four facts the extension's SEO panel leads with. A failed check shows a cross, not just a colour.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Click cue</h3>
+            <div class="stage" style="padding: 0">
+              <div class="cue-demo">
+                <div class="cue">
+                  <p><b>Click the otter</b><span>to run its tools on this page</span></p>
+                  <svg viewBox="0 0 130 100"><path pathLength="1" d="M8 14C40 4 78 10 86 40C92 62 60 70 58 50C56 34 84 36 104 62C110 70 116 78 120 88" /><path pathLength="1" d="M119.6 70L120 88L104 81" /></svg>
+                </div>
+                <img src="/assets/otter-wave.webp" alt="" width="150" height="193" />
+              </div>
+            </div>
+            <div class="spec">
+              <p>A note in the page's own voice and one drawn arrow with a single loop, pointing at the otter. It draws in, nudges three times, then rests. It hides while the tools run.</p>
+              <p class="note">"Click" with a mouse, "Tap" on touch. Never more than one cue on a screen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Otter ===================== -->
+      <section id="otter">
+        <header>
+          <small>07</small>
+          <h2>The otter</h2>
+          <p>Three images exist. The otter always has a body, or a ledge that hides it. It never speaks.</p>
+        </header>
+        <div class="stack">
+          <div class="otters">
+            <div class="card">
+              <h3>Wave</h3>
+              <div class="frame">
+                <img class="wave" src="/assets/otter-wave.webp" alt="" />
+                <div class="line" style="bottom: 60px"><span>screen edge: here or lower</span></div>
+              </div>
+              <div class="spec">
+                <p>The hero. Rises from the bottom edge of the screen and is the button that runs the tools.</p>
+                <p class="note"><code>otter-wave.webp</code>, 720 × 928. Show at 150–340px wide. The screen's bottom edge may cut up to 20% of its height (the dashed line); head, both paws and belly always stay in. Never fully framed, never floating.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Peek</h3>
+              <div class="frame">
+                <div class="ledge"><img src="/assets/otter-peek.webp" alt="" /><div></div></div>
+              </div>
+              <div class="spec">
+                <p>Head and paws over a ledge: a card, a frame edge, the bottom of an image. The paws must rest on something, so the body is implied.</p>
+                <p class="note"><code>otter-peek.webp</code>, 640 × 457. Show at 96–320px wide. Same Peek the extension and toolbar icon use.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Peek, small</h3>
+              <div class="frame">
+                <div class="mark">
+                  <div class="clear"><span class="brand"><img src="/assets/otter-peek-small.webp" alt="" /><span>Markotter</span></span></div>
+                </div>
+              </div>
+              <div class="spec">
+                <p>The brand mark, always with the wordmark. Clear space on every side equals the height of the otter's ears (about a third of the mark's height).</p>
+                <div class="sizes">
+                  <figure><img src="/assets/otter-peek-small.webp" alt="" width="80" /><figcaption>80px max</figcaption></figure>
+                  <figure><img src="/assets/otter-peek-small.webp" alt="" width="44" /><figcaption>44px</figcaption></figure>
+                  <figure><img src="/assets/otter-peek-small.webp" alt="" width="28" /><figcaption>28px min</figcaption></figure>
+                </div>
+                <p class="note" style="margin-top: 10px"><code>otter-peek-small.webp</code>, 160 × 114. Below 28px use the toolbar icon instead.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card white">
+            <h3>Never</h3>
+            <div class="donts">
+              <div class="dont"><div class="well"><img src="/assets/otter-peek.webp" alt="" style="width: 80px; translate: 0 -14px" /></div><p><b>Floating head.</b> Peek without a ledge under its paws.</p></div>
+              <div class="dont"><div class="well"><img src="/assets/otter-peek.webp" alt="" style="filter: hue-rotate(160deg) saturate(1.3)" /></div><p><b>Recoloured.</b> The fur is always the one orange.</p></div>
+              <div class="dont"><div class="well"><img src="/assets/otter-peek.webp" alt="" style="rotate: 24deg" /></div><p><b>Rotated or mirrored.</b> The light comes from the top left.</p></div>
+              <div class="dont"><div class="well"><img src="/assets/otter-peek.webp" alt="" style="scale: 1.45 0.8" /></div><p><b>Stretched.</b> Scale both ways or not at all.</p></div>
+              <div class="dont"><div class="well" style="background: var(--fur-orange)"><img src="/assets/otter-peek.webp" alt="" /></div><p><b>On orange.</b> Fur disappears; use water, foam or paper.</p></div>
+              <div class="dont"><div class="well"><img src="/assets/otter-peek.webp" alt="" style="width: 76px; translate: -18px 12px" /><span class="bubble">Hi, I'm Mark!</span></div><p><b>Talking.</b> No speech bubbles, no "he says". The copy speaks for Markotter.</p></div>
+            </div>
+            <p class="note" style="margin-top: 14px">No new poses, outfits or props. No outlines or strokes, except the focus outline that traces its silhouette.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Icons ===================== -->
+      <section id="icons">
+        <header>
+          <small>08</small>
+          <h2>Icons</h2>
+          <p>Five filled tool glyphs, a set of quiet line icons for controls, and the toolbar icon.</p>
+        </header>
+        <div class="stack">
+          <div class="card">
+            <h3>Tool glyphs</h3>
+            <div class="glyphs" id="glyphs"></div>
+            <p class="note" style="margin-top: 14px">40-unit canvas, filled rounded shapes in the three fur tones plus cream (<code>--glyph-*</code>). 20px in tags, 36px in the extension launcher, 48px and up in marketing images. Never below 20px. They are the same drawings the extension uses.</p>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>Control icons</h3>
+              <div class="controls" id="controls"></div>
+              <p class="note" style="margin-top: 14px">20-unit canvas, 1.5 stroke, round caps and joins, in the text colour. Quieter than the glyphs. An icon-only button needs a name for screen readers.</p>
+            </div>
+            <div class="card">
+              <h3>Toolbar icon</h3>
+              <div class="toolbar">
+                <figure><img src="/assets/icon/markotter-128.png" alt="" width="128" /><figcaption>128 · Store</figcaption></figure>
+                <figure><img src="/assets/icon/markotter-48.png" alt="" width="48" /><figcaption>48</figcaption></figure>
+                <figure><img src="/assets/icon/markotter-32.png" alt="" width="32" /><figcaption>32</figcaption></figure>
+                <figure><img src="/assets/icon/markotter-16.png" alt="" width="16" /><figcaption>16</figcaption></figure>
+              </div>
+              <p class="note" style="margin-top: 14px">Peek on a flat <code>--fur-tile</code> rounded square. No frame, no shine, no tool glyph inside it. The glyphs identify tools; the toolbar icon identifies Markotter.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Voice ===================== -->
+      <section id="voice">
+        <header>
+          <small>09</small>
+          <h2>Voice</h2>
+          <p>Say what it does, in the words a marketer uses, and stop.</p>
+        </header>
+        <div class="stack">
+          <div class="card rules">
+            <div><b>Plain</b><p>Name the thing. "Handy marketing tools in one Chrome extension", not a slogan that needs decoding.</p></div>
+            <div><b>Specific</b><p>Numbers and real names: "55 characters", "Fraunces, weight 800". Never "powerful", "seamless", "effortless".</p></div>
+            <div><b>Short</b><p>One idea per sentence. Privacy is one line: "No account. No tracking."</p></div>
+            <div><b>Quiet</b><p>No jokes in headlines or body copy, no exclamation marks, no mascot narrator. Delight comes from the page working, not the words.</p></div>
+          </div>
+          <div class="card white">
+            <h3>Before and after</h3>
+            <p class="note" style="margin-bottom: 8px">Real lines from earlier drafts, and why they changed.</p>
+            <div class="scroll-x">
+              <table class="voice">
+                <tr><th>Before</th><th>After</th><th>Why</th></tr>
+                <tr><td>Close five tabs.</td><td>Handy marketing tools in one Chrome extension.</td><td>Says what it is. The old line needed the rest of the page to make sense.</td></tr>
+                <tr><td>He sits in your Chrome toolbar and never asks for your email.</td><td>No account. No tracking.</td><td>The otter isn't a "he" who narrates. Two plain facts.</td></tr>
+                <tr><td>Chrome extension, arriving soon.</td><td>Add to Chrome</td><td>A real button. It will be published before the page goes live.</td></tr>
+                <tr><td>Everything in this window works. Go on, poke it.</td><td>Click the otter to run its tools on this page</td><td>Tells you what to do and what will happen.</td></tr>
+                <tr><td>What's the catch?</td><td>No account. No tracking.</td><td>Answer the worry directly instead of making people open a sheet.</td></tr>
+                <tr><td>4.9 from 2,300 otters. One clam left a bad review.</td><td><i>(removed)</i></td><td>A joke in a fake store. The demo now runs on the real page.</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Names</h3>
+            <table>
+              <tr><th>Tool</th><th>Write it as</th><th>Not</th></tr>
+              <tr><td>Colour</td><td>Color picker · Pick a color</td><td>Colour picker, eyedropper, Identify colours</td></tr>
+              <tr><td>Type</td><td>Font finder · Find a font</td><td>Font identifier, typeface detector</td></tr>
+              <tr><td>SEO</td><td>SEO check · Check SEO</td><td>SEO inspector, SEO audit, SEO checker</td></tr>
+              <tr><td>Campaign links</td><td>UTM builder · Build a UTM link</td><td>Campaign link builder, UTM generator</td></tr>
+              <tr><td>QR</td><td>QR code maker · Make a QR code</td><td>QR generator, QR maker</td></tr>
+              <tr><td>Product</td><td>Markotter</td><td>MarkOtter, Mark Otter, the otter</td></tr>
+            </table>
+            <p class="note" style="margin-top: 12px">Sentence case everywhere, US spelling.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      import { qrMatrix } from '../lib/qr.js';
+      import sprite from '../../brand/sprite.svg?url';
+      const root = getComputedStyle(document.documentElement);
+      const token = (name) => root.getPropertyValue(`--${name}`).trim();
+
+      /* Swatches, from the live tokens */
+      const roles = {
+        'water-tide': 'page background',
+        'water-foam': 'tags, panels on water',
+        'water-current': 'secondary text',
+        'water-ink': 'text, focus',
+        'water-deep': 'reserved, deep shade',
+        'fur-orange': 'accent, the one orange',
+        'fur-light': 'felt top',
+        'fur-ember': 'felt bottom, glyph',
+        'fur-rust': 'orange text, felt lip',
+        'fur-umber': 'text on orange',
+        'fur-pale': 'glyph light',
+        'fur-cream': 'glyph highlight',
+        'fur-peach': 'soft orange panel',
+        'fur-tile': 'toolbar icon tile',
+        'paper': 'extension background',
+        'paper-white': 'cards, QR tile',
+        'paper-soft': 'extension wells',
+        'paper-line': 'card dividers',
+        'paper-muted': 'card captions',
+        'paper-graphite': 'card body text',
+        'paper-ink': 'extension text',
+        'signal-pass': 'check passed',
+        'signal-fail': 'check failed',
+        'signal-link': 'search-result title',
+      };
+      document.querySelectorAll('[data-swatches]').forEach((list) => {
+        for (const name of list.dataset.swatches.split(' ')) {
+          const item = document.createElement('div');
+          item.className = 'swatch';
+          item.innerHTML = `<i style="--v: var(--${name})"></i><div><b></b><code></code><br /><span></span></div>`;
+          item.querySelector('b').textContent = `--${name}`;
+          item.querySelector('code').textContent = token(name).toUpperCase();
+          item.querySelector('span').textContent = roles[name] || '';
+          list.append(item);
+        }
+      });
+
+      /* Contrast pairs, computed from the tokens on this page */
+      const lum = (hex) => {
+        const c = hex.replace('#', '').match(/../g).map((v) => parseInt(v, 16) / 255);
+        const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (a, b) => {
+        const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+        return (x + 0.05) / (y + 0.05);
+      };
+      const pairs = [
+        ['text', 'bg', 4.5, 'Headline and body on water'],
+        ['text-soft', 'bg', 4.5, 'Lead, notes and cue on water'],
+        ['text', 'surface-tag', 4.5, 'Tag text'],
+        ['accent-text', 'surface-tag', 4.5, 'UTM values in a tag'],
+        ['accent-text', 'surface-card', 4.5, 'Orange text on white'],
+        ['accent-text', 'fur-peach', 4.5, 'Orange text on peach'],
+        ['on-accent', 'felt-top', 4.5, 'Button text, top of felt'],
+        ['on-accent', 'felt-bottom', 4.5, 'Button text, bottom of felt'],
+        ['text-card', 'surface-card', 4.5, 'Search-result description'],
+        ['text-card-muted', 'surface-card', 4.5, 'Card captions'],
+        ['signal-link', 'surface-card', 4.5, 'Search-result title'],
+        ['signal-pass', 'surface-card', 3, 'Pass tick (icon)'],
+        ['signal-fail', 'surface-card', 3, 'Fail cross (icon)'],
+        ['surface-tag', 'text', 4.5, 'Magnifier hex readout'],
+        ['text', 'fur-tile', 4.5, 'Anything on the icon tile'],
+        ['focus', 'bg', 3, 'Focus ring on water'],
+        ['focus', 'felt-bottom', 3, 'Focus ring beside the button'],
+        ['felt-lip', 'bg', 3, 'Button edge on water'],
+        ['accent-text', 'bg', 4.5, 'Never: orange text straight on water', true],
+        ['accent', 'surface-card', 4.5, 'Never: orange accent as text', true],
+      ];
+      const table = document.getElementById('pairs');
+      table.innerHTML = '<tr><th>Sample</th><th>Foreground / background</th><th>Use</th><th>Ratio</th><th></th></tr>';
+      for (const [fg, bg, need, use, never] of pairs) {
+        const f = token(fg), b = token(bg);
+        const r = ratio(f, b);
+        const pass = r >= need;
+        const row = table.insertRow();
+        row.innerHTML = `<td><span class="pair" style="color: ${f}; background: ${b}">Aa 123</span></td><td><code>--${fg}</code> on <code>--${bg}</code></td><td></td><td>${r.toFixed(2)}:1</td><td><span class="verdict ${pass && !never ? 'pass' : 'fail'}">${never ? 'never' : pass ? (need === 3 ? 'pass 3:1' : r >= 7 ? 'AAA' : 'AA') : 'fail'}</span></td>`;
+        row.cells[2].textContent = use;
+      }
+      document.body.dataset.contrastFailures = pairs.filter(([fg, bg, need, , never]) => !never && ratio(token(fg), token(bg)) < need).length;
+
+      /* Space scale */
+      const spaces = document.getElementById('spaces');
+      for (let step = 1; step <= 8; step++) {
+        const row = document.createElement('div');
+        row.className = 'space-row';
+        row.innerHTML = `<span>--space-${step} · ${token(`space-${step}`)}</span><i style="--w: var(--space-${step})"></i>`;
+        spaces.append(row);
+      }
+
+      /* Glyphs and control icons */
+      const glyphNames = [['color', 'Color picker'], ['font', 'Font finder'], ['seo', 'SEO check'], ['utm', 'UTM builder'], ['qr', 'QR code maker']];
+      document.getElementById('glyphs').innerHTML = glyphNames
+        .map(([id, name]) => `<div class="glyph"><div class="row">${[48, 36, 20].map((size) => `<svg width="${size}" height="${size}"><use href="${sprite}#g-${id}" /></svg>`).join('')}</div>${name}</div>`)
+        .join('');
+      document.getElementById('controls').innerHTML = ['check', 'close', 'copy', 'link', 'download', 'arrow', 'back', 'chevron', 'reload', 'lock', 'dropper']
+        .map((id) => `<div><svg class="ico"><use href="${sprite}#i-${id}" /></svg>${id}</div>`)
+        .join('');
+
+      /* Magnifier: the real nine-by-nine read of the otter's forehead, drawn the way the page draws it */
+      const otter = new Image();
+      otter.src = '/assets/otter-wave.webp';
+      otter.onload = () => {
+        const probe = document.createElement('canvas');
+        probe.width = otter.naturalWidth;
+        probe.height = otter.naturalHeight;
+        const ctx = probe.getContext('2d');
+        ctx.drawImage(otter, 0, 0);
+        const lens = document.getElementById('lens').getContext('2d');
+        const cells = 9, cell = 24, cx = Math.round(probe.width * 0.47), cy = Math.round(probe.height * 0.1), step = 5;
+        const sum = [0, 0, 0];
+        for (let row = 0; row < cells; row++)
+          for (let col = 0; col < cells; col++) {
+            const d = ctx.getImageData(cx + (col - 4) * step, cy + (row - 4) * step, 1, 1).data;
+            const a = d[3] / 255;
+            const tide = [191, 228, 222];
+            const c = [0, 1, 2].map((i) => d[i] * a + tide[i] * (1 - a));
+            lens.fillStyle = `rgb(${c.map(Math.round)})`;
+            lens.fillRect(col * cell, row * cell, cell, cell);
+            if (Math.abs(row - 4) <= 1 && Math.abs(col - 4) <= 1) c.forEach((v, i) => (sum[i] += v / 9));
+          }
+        lens.fillStyle = 'rgba(14, 43, 44, 0.1)';
+        for (let i = 1; i < cells; i++) {
+          lens.fillRect(i * cell, 0, 2, cells * cell);
+          lens.fillRect(0, i * cell, cells * cell, 2);
+        }
+        lens.lineWidth = 4;
+        lens.strokeStyle = 'rgba(14, 43, 44, 0.85)';
+        lens.strokeRect(4 * cell - 2, 4 * cell - 2, cell + 6, cell + 6);
+        lens.strokeStyle = '#fff';
+        lens.strokeRect(4 * cell + 2, 4 * cell + 2, cell - 2, cell - 2);
+        document.getElementById('lens-hex').textContent = '#' + sum.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+      };
+
+      /* QR tile, a real code */
+      const matrix = qrMatrix('https://markotter.com/?utm_source=newsletter&utm_medium=email');
+      const size = matrix.length;
+      const batches = Array.from({ length: 8 }, () => '');
+      matrix.forEach((row, y) =>
+        row.forEach((dark, x) => {
+          if (!dark) return;
+          const corner = (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+          batches[corner ? 0 : 1 + ((x * 17 + y * 31 + x * y) % 7)] += `M${x + 1} ${y + 1}h1v1h-1z`;
+        }),
+      );
+      document.getElementById('qr-demo').innerHTML =
+        `<svg class="code" viewBox="0 0 ${size + 2} ${size + 2}">${batches.map((d, i) => `<path style="--b:${i}" d="${d}" fill="currentColor"/>`).join('')}</svg>` +
+        `<span class="tag"><svg><use href="${sprite}#g-qr" /></svg><b>QR code</b>for that link</span>`;
+
+      /* Easing demo */
+      document.getElementById('play-ease').addEventListener('click', () => {
+        const box = document.getElementById('easings');
+        box.classList.remove('play');
+        box.getBoundingClientRect();
+        box.classList.add('play');
+      });
+
+      /* Replay the components' entrances, the way the page brings them in */
+      const target = document.querySelector('.reports-target');
+      document.getElementById('replay').addEventListener('click', async () => {
+        const items = [...target.querySelectorAll('[data-in], [data-in-box]')];
+        target.classList.add('reports');
+        items.forEach((item) => item.classList.remove('is-in', 'is-tagged'));
+        target.getBoundingClientRect();
+        for (const item of items) {
+          await new Promise((resolve) => setTimeout(resolve, 120));
+          item.classList.add('is-in');
+          if (item.matches('[data-in-box]')) setTimeout(() => item.classList.add('is-tagged'), 300);
+        }
+      });
+    </script>
+  </body>
+</html>

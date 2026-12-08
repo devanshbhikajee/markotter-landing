@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-back" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" /></symbol>
+      <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 20 20">
+        <rect x="7" y="7" width="10" height="11" rx="2" />
+        <path d="M12 7V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 20 20">
+        <path d="M10 2v10m-4-4 4 4 4-4M3 13v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="i-dropper" viewBox="0 0 20 20">
+        <path d="m12 2 6 6-3 3-2-2-7 7-4 1 1-4 7-7-2-2z" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 20 20">
+        <path d="m10 13 4-4M8 15l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0" />
+        <path d="m12 5 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" />
+      </symbol>
+      <symbol id="i-reload" viewBox="0 0 20 20">
+        <path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 20 20">
+        <rect x="4" y="9" width="12" height="8" rx="2" />
+        <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+      </symbol>
+      <symbol id="g-color" viewBox="0 0 40 40">
+        <path d="M8 27C-1 14 8 3 18 8c7 3 2 11-4 14Z" style="fill: var(--glyph-pale, #ffcd9e)" />
+        <path d="M11 29C7 13 21 0 28 9c6 8-5 17-12 20Z" style="fill: var(--glyph-orange, #ee7b30)" />
+        <path d="M13 31c3-15 20-17 22-8 2 8-12 13-22 8" style="fill: var(--glyph-dark, #a94a19)" />
+        <circle cx="13" cy="29" r="3" style="fill: var(--glyph-light, #fff5eb)" />
+      </symbol>
+      <symbol id="g-font" viewBox="0 0 40 40">
+        <path d="M7 9c7-7 23-7 28 2s-1 25-12 25C12 36 1 20 7 9" style="fill: var(--glyph-pale, #ffcd9e)" />
+        <path
+          d="M10 12h22v7h-3l-1-4h-4v16h4v3H14v-3h4V15h-4l-1 4h-3Z"
+          style="fill: var(--glyph-dark, #a94a19)"
+          transform="rotate(-8 20 20)"
+        />
+        <circle cx="31" cy="7" r="4" style="fill: var(--glyph-orange, #ee7b30)" />
+      </symbol>
+      <symbol id="g-seo" viewBox="0 0 40 40">
+        <path
+          d="M8 4h17c4 0 6 3 6 7v22H9c-4 0-6-2-6-6V9c0-3 2-5 5-5"
+          style="fill: var(--glyph-pale, #ffcd9e)"
+          transform="rotate(-7 20 20)"
+        />
+        <path
+          d="M10 12h12M10 17h9"
+          style="stroke: var(--glyph-dark, #a94a19)"
+          stroke-width="3"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <circle cx="25" cy="25" r="7" style="fill: var(--glyph-light, #fff5eb); stroke: var(--glyph-orange, #ee7b30)" stroke-width="4" />
+        <path d="m30 31 5 5" style="stroke: var(--glyph-dark, #a94a19)" stroke-width="5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="g-utm" viewBox="0 0 40 40">
+        <rect
+          x="3"
+          y="10"
+          width="23"
+          height="13"
+          rx="6.5"
+          fill="none"
+          style="stroke: var(--glyph-pale, #ffcd9e)"
+          stroke-width="6"
+          transform="rotate(-35 16 17)"
+        />
+        <rect
+          x="15"
+          y="18"
+          width="23"
+          height="13"
+          rx="6.5"
+          fill="none"
+          style="stroke: var(--glyph-orange, #ee7b30)"
+          stroke-width="6"
+          transform="rotate(-35 26 25)"
+        />
+        <path d="m16 23 9-6" style="stroke: var(--glyph-dark, #a94a19)" stroke-width="4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="g-qr" viewBox="0 0 40 40">
+        <path d="M6 8c6-7 25-9 30 1s0 24-12 27S1 22 6 8" style="fill: var(--glyph-pale, #ffcd9e)" />
+        <g style="fill: var(--glyph-dark, #a94a19)">
+          <rect x="8" y="8" width="10" height="10" rx="3" />
+          <rect x="22" y="8" width="10" height="10" rx="3" />
+          <rect x="8" y="22" width="10" height="10" rx="3" />
+        </g>
+        <g style="fill: var(--glyph-light, #fff5eb)">
+          <rect x="11" y="11" width="4" height="4" rx="1" />
+          <rect x="25" y="11" width="4" height="4" rx="1" />
+          <rect x="11" y="25" width="4" height="4" rx="1" />
+        </g>
+        <path d="M22 22h5v5h5v5H22Z" style="fill: var(--glyph-orange, #ee7b30)" />
+      </symbol>
+</svg>

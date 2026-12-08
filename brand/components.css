@@ -1,0 +1,478 @@
+/*
+  Markotter components. Built only from tokens.css. Each one is shown on the brand sheet (brand/index.html).
+  Components are visible and still by default. Inside a .reports layer they enter one at a time:
+  add .is-in (and .is-tagged for outlines) to bring each one in.
+*/
+
+/* ---------- Brand mark: Peek and the wordmark ---------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-voice);
+  font-size: var(--type-brand);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand img {
+  width: 1.9em;
+  height: auto;
+}
+
+/* ---------- Felt button: the one tactile control. A stitched patch of the otter's fur. ---------- */
+
+.felt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 24px 16px;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: var(--grain), linear-gradient(var(--felt-top), var(--felt-bottom));
+  background-blend-mode: soft-light, normal;
+  color: var(--felt-ink);
+  font-family: var(--font-voice);
+  font-size: var(--type-button);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--felt-shadow);
+  transition:
+    transform var(--dur-hover) var(--ease-glide),
+    box-shadow var(--dur-hover) var(--ease-glide);
+}
+.felt::after {
+  content: '';
+  position: absolute;
+  inset: var(--felt-inset);
+  border: 1.5px dashed var(--felt-stitch);
+  border-radius: calc(var(--radius-l) - var(--felt-inset));
+  pointer-events: none;
+}
+.felt:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--felt-shadow-hover);
+}
+.felt:active {
+  transform: translateY(3px);
+  box-shadow: var(--felt-shadow-press);
+}
+
+/* ---------- Tag: what a tool reports. Glyph, tool name, value. ---------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 5px 10px 5px 6px;
+  border-radius: var(--radius-m);
+  background: var(--surface-tag);
+  box-shadow: var(--shadow-tag);
+  color: var(--text);
+  font: 500 var(--type-label) / var(--leading-label) var(--font-report);
+  font-variation-settings: normal;
+  white-space: nowrap;
+}
+.tag svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.tag b {
+  font-weight: 650;
+}
+.tag code {
+  font: 600 var(--type-value) / 1 var(--font-value);
+}
+/* The part of a value Markotter wrote: the UTM values. Picked hex values stay in ink. */
+.tag em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-left: 1px;
+  background: currentColor;
+  vertical-align: -0.18em;
+}
+
+/* ---------- Pin: a colour picked from a spot, with its hex. ---------- */
+
+.pin {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  transform-origin: 9px 50%;
+}
+.pin::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 -9px -9px;
+  border: 3px solid var(--paper-white);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1.5px var(--ink-outline);
+}
+.pin.flip {
+  flex-direction: row-reverse;
+  transform-origin: calc(100% - 9px) 50%;
+}
+.pin.flip::before {
+  margin: -9px -9px -9px 0;
+}
+/* A pin on a control holds its tag at arm's length, past the control's outline. */
+.pin.far {
+  gap: var(--space-5);
+}
+.pin.far::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: var(--space-5);
+  height: 1.5px;
+  background: var(--ink-outline);
+}
+
+/* ---------- Outline: the element a tool read, drawn the way an inspector does. ---------- */
+
+.box {
+  position: relative;
+}
+.edge {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--ink-outline);
+  border-radius: var(--radius-s);
+}
+.box > .tag {
+  position: absolute;
+  left: -1.5px;
+  bottom: calc(100% + 7px);
+  transform-origin: 0 100%;
+}
+.box.tag-right > .tag {
+  left: calc(100% + 10px);
+  bottom: auto;
+  top: 50%;
+  translate: 0 -50%;
+  transform-origin: 0 50%;
+}
+.box.tag-below > .tag {
+  bottom: auto;
+  top: calc(100% + 8px);
+  transform-origin: 0 0;
+}
+
+/* ---------- Magnifier: real pixels under its centre, nine by nine. ---------- */
+
+.loupe {
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.loupe canvas {
+  position: absolute;
+  left: calc(var(--loupe-size) / -2);
+  top: calc(var(--loupe-size) / -2);
+  width: var(--loupe-size);
+  height: var(--loupe-size);
+  border: var(--loupe-ring) solid var(--paper-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-lift);
+}
+.loupe code {
+  position: absolute;
+  left: 0;
+  top: calc(var(--loupe-size) / 2 + 8px);
+  translate: -50% 0;
+  padding: 4px 7px;
+  border-radius: var(--radius-s);
+  background: var(--text);
+  color: var(--surface-tag);
+  font: 600 var(--type-meta) / 1 var(--font-value);
+  white-space: nowrap;
+}
+
+/* ---------- Search-result card: the page as a search engine shows it, then its checks. ---------- */
+
+.seo {
+  width: 380px;
+  max-width: 100%;
+  padding: 14px var(--space-4) 15px;
+  border-radius: var(--radius-l);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  font: 500 var(--type-label) / var(--leading-label) var(--font-report);
+  font-variation-settings: normal;
+  transform-origin: 100% 0;
+}
+.seo-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 9px;
+  font-weight: 650;
+}
+.seo-head svg {
+  width: 20px;
+  height: 20px;
+}
+.seo-site {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+.seo-site img {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--paper-soft);
+  object-fit: contain;
+}
+.seo-site small {
+  display: block;
+  font-size: var(--type-meta);
+  color: var(--text-card);
+}
+.seo-title {
+  margin: 0;
+  color: var(--signal-link);
+  font-size: var(--type-card-title);
+  line-height: 1.3;
+}
+.seo-desc {
+  margin: 3px 0 0;
+  color: var(--text-card);
+}
+.seo ul {
+  display: grid;
+  gap: 3px;
+  margin: 11px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.seo li {
+  display: grid;
+  grid-template-columns: 14px 6.4em 1fr;
+  align-items: center;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.seo li .k {
+  color: var(--text-card);
+}
+.seo .ico,
+.chip .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  color: var(--signal-pass);
+}
+.seo li.is-off .ico {
+  color: var(--signal-fail);
+}
+
+/* ---------- QR tile: a real code for the tagged link. ---------- */
+
+.qr {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  width: max-content;
+  transform-origin: 0 50%;
+}
+.qr svg.code {
+  width: 104px;
+  height: 104px;
+  padding: 7px;
+  border-radius: var(--radius-m);
+  background: var(--surface-card);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  shape-rendering: crispEdges;
+}
+
+/* ---------- Click cue: a note in the page's voice and a drawn arrow to the one thing to click. ---------- */
+
+.cue {
+  display: grid;
+  justify-items: end;
+  width: max-content;
+  color: var(--text);
+  font-family: var(--font-voice);
+  pointer-events: none;
+  /* Three nudges, then still, so it never competes with the button for long. */
+  animation: nudge 2.6s ease-in-out 2.4s 3;
+}
+.cue p {
+  margin: 0 92px 0 0;
+  rotate: -5deg;
+  text-align: right;
+  line-height: 1.2;
+}
+.cue b {
+  display: block;
+  font-size: var(--type-cue);
+  font-weight: 800;
+  letter-spacing: var(--tracking-title);
+}
+.cue i {
+  font-style: normal;
+}
+.cue span {
+  display: block;
+  max-width: 11.5em;
+  margin: 4px 0 0 auto;
+  font-size: 16px;
+  color: var(--text-soft);
+  text-wrap: balance;
+}
+.cue svg {
+  width: 124px;
+  height: 96px;
+  margin-top: -10px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cue path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s var(--ease-glide) 0.7s forwards;
+}
+.cue path + path {
+  animation-duration: 0.25s;
+  animation-delay: 1.5s;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nudge {
+  50% {
+    translate: 7px 6px;
+  }
+}
+
+/* ---------- The otter as a control: focus traces its silhouette, not its box. ---------- */
+
+.otter:focus-visible {
+  outline: none;
+}
+.otter:focus-visible img {
+  filter: drop-shadow(3px 0 0 var(--focus)) drop-shadow(-3px 0 0 var(--focus))
+    drop-shadow(0 3px 0 var(--focus)) drop-shadow(0 -3px 0 var(--focus));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Entering, inside a .reports layer ---------- */
+
+.reports .pin,
+.reports .seo,
+.reports .qr,
+.reports .tag {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.2s,
+    transform var(--dur-settle) var(--ease-spring);
+}
+.reports .is-in.pin,
+.reports .is-in.seo,
+.reports .is-in.qr,
+.reports .tag.is-in,
+.reports .pin .tag,
+.reports .is-tagged > .tag,
+.reports .qr.is-in .tag {
+  opacity: 1;
+  transform: none;
+}
+.reports .edge {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s var(--ease-glide);
+}
+.reports .is-in > .edge {
+  clip-path: inset(0);
+  animation: inspect 1.2s ease-out both;
+}
+@keyframes inspect {
+  from {
+    background: rgba(246, 138, 66, 0.26);
+  }
+  to {
+    background: rgba(246, 138, 66, 0);
+  }
+}
+.reports .seo li {
+  opacity: 0;
+  translate: -5px 0;
+  transition:
+    opacity 0.18s,
+    translate 0.3s var(--ease-glide);
+}
+.reports .seo li.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+.reports .seo li.is-in .ico {
+  animation: tick 0.4s var(--ease-spring) both;
+}
+@keyframes tick {
+  from {
+    scale: 0;
+  }
+}
+.reports .qr .code path {
+  opacity: 0;
+}
+.reports .qr.is-in .code path {
+  opacity: 1;
+  transition: opacity 0.08s calc(0.2s + var(--b) * 65ms);
+}
+.reports .qr.is-in .tag {
+  transition-delay: 0.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .cue path {
+    stroke-dashoffset: 0;
+  }
+}

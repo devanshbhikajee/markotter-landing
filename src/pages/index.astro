@@ -1,0 +1,1178 @@
+---
+// The landing page.
+// Brand values: brand/tokens.css.
+import '../../brand/tokens.css';
+import '../../brand/base.css';
+import '../../brand/components.css';
+
+const title = 'Markotter: handy marketing tools in one Chrome extension';
+const description =
+  'A color picker, font finder, SEO check, UTM builder and QR code maker in one Chrome extension. No account, no tracking.';
+// Absolute URLs need the domain: set `site` in astro.config.mjs and canonical, og:url and the
+// absolute og:image appear. Until then they are left out rather than pointing somewhere wrong.
+const site = Astro.site;
+// The Chrome Web Store listing. Until it exists the desktop button reads "Coming soon to Chrome"
+// and isn't a link; set this at launch and it becomes "Add to Chrome".
+const storeUrl: string | null = null;
+const absolute = (path: string) => (site ? new URL(path, site).href : path);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Markotter',
+  description,
+  applicationCategory: 'BrowserApplication',
+  operatingSystem: 'Chrome',
+  ...(site ? { url: site.href } : {}),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site && <link rel="canonical" href={absolute('/')} />}
+    <meta name="theme-color" content="#bfe4de" />
+    <meta property="og:site_name" content="Markotter" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {site && <meta property="og:url" content={absolute('/')} />}
+    <meta property="og:image" content={absolute('/assets/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Markotter: handy marketing tools in one Chrome extension, with the otter and an Add to Chrome button." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/favicon.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <!-- The headline font is on the critical path; Bricolage loads later, when the page is idle. -->
+    <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>
+      // Phones and tablets can't install Chrome extensions; Chromebooks can, whatever their size.
+      (() => {
+        const ua = navigator.userAgent;
+        const ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+        if ((/Android|iPhone|iPad|iPod/.test(ua) || ipad) && !/CrOS/.test(ua))
+          document.documentElement.classList.add('handheld');
+      })();
+    </script>
+    <style is:global>
+      /* Mockup 2: X-ray this page. Desktop and landscape tablet, portrait tablet, and phone under 700px. */
+      /* clip, not hidden: a clipped page can't be scrolled by focus, so tapping the otter can't shift it. */
+      html,
+      body {
+        overflow: clip;
+      }
+      /* Short windows (a laptop zoomed in, a phone on its side): scroll rather than cut off the button. */
+      @media (min-width: 701px) and (max-height: 559px) {
+        html,
+        body {
+          overflow-x: clip;
+          overflow-y: visible;
+        }
+        /* End the page at its own edge, where the grain ends, not at the bottom of the lowered otter. */
+        .page {
+          overflow-y: clip;
+        }
+      }
+      .page {
+        position: relative;
+        z-index: var(--z-page);
+        display: grid;
+        align-items: center;
+        width: min(var(--page-max), 100%);
+        height: 100svh;
+        min-height: 560px;
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+      .hero {
+        width: fit-content;
+        max-width: 700px;
+        padding-top: 2svh;
+      }
+      header {
+        display: contents;
+      }
+      .brand {
+        position: absolute;
+        top: clamp(18px, 4.4svh, 40px);
+        left: var(--gutter);
+      }
+      h1 {
+        width: fit-content;
+        font-size: var(--type-display);
+        font-weight: 800;
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+        max-width: 8.6em;
+        text-wrap: balance;
+      }
+      .sub {
+        width: fit-content;
+        max-width: 25em;
+        margin-top: clamp(14px, 2.8svh, 24px);
+        font-size: var(--type-lead);
+        line-height: var(--leading-lead);
+        color: var(--text-soft);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+        margin-top: clamp(22px, 4.4svh, 38px);
+      }
+      .cta small {
+        font-size: var(--type-note);
+        color: var(--text-soft);
+        transition: opacity 0.2s;
+      }
+      /* Before launch the button is a label, not a link, so it doesn't respond to the pointer. */
+      .felt.soon {
+        cursor: default;
+        pointer-events: none;
+      }
+      /* The privacy policy link, in the bottom-left corner like the brand in the top-left. */
+      .legal {
+        position: absolute;
+        bottom: clamp(14px, 3svh, 28px);
+        left: var(--gutter);
+        font-size: var(--type-label);
+        transition: opacity 0.2s, visibility 0.2s;
+      }
+      .legal a {
+        color: var(--text-soft);
+        text-underline-offset: 3px;
+      }
+      .xray .legal {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .otter-wrap {
+        position: absolute;
+        right: clamp(40px, 11vw, 190px);
+        bottom: 0;
+        width: min(340px, 42svh);
+      }
+      .otter {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      .otter img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transform: translateY(19%);
+        transition: transform 0.5s var(--ease-spring);
+      }
+      .otter:hover img {
+        transform: translateY(16%);
+      }
+      .xray .otter:hover img {
+        transform: translateY(19%);
+      }
+      .otter.hop img {
+        animation: hop 0.42s var(--ease-glide);
+      }
+      @keyframes hop {
+        40% {
+          transform: translateY(13%);
+        }
+      }
+
+      /* The cue (brand/components.css), placed to the upper left of the otter. */
+      .cue {
+        position: absolute;
+        right: 68%;
+        bottom: 73%;
+        transition: opacity var(--dur-fade);
+      }
+      .xray .cue {
+        opacity: 0;
+      }
+      .hint {
+        position: absolute;
+        right: calc(100% + 6px);
+        bottom: 34px;
+        width: 11em;
+        font-size: var(--type-note);
+        line-height: 1.3;
+        text-align: right;
+        color: var(--text-soft);
+        text-wrap: balance;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .is-done .hint {
+        opacity: 1;
+      }
+
+      /* Switching on: a scan line crosses the page and leaves a measuring grid behind it. */
+      .grid {
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(var(--ink-grid) 1px, transparent 1px) 0 0 / 100% var(--grid-measure),
+          linear-gradient(90deg, var(--ink-grid) 1px, transparent 1px) 0 0 / var(--grid-measure) 100%;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .xray .grid {
+        opacity: 1;
+        animation: unroll 0.8s linear both;
+      }
+      .scan {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: var(--z-scan);
+        width: 200px;
+        border-right: 2px solid #fff;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+        translate: -200px 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .xray .scan {
+        animation: sweep 0.8s linear both;
+      }
+      @keyframes unroll {
+        from {
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          clip-path: inset(0);
+        }
+      }
+      @keyframes sweep {
+        from {
+          translate: -200px 0;
+          opacity: 1;
+        }
+        85% {
+          opacity: 1;
+        }
+        to {
+          translate: calc(100vw - 200px) 0;
+          opacity: 0;
+        }
+      }
+      .xray .cta small {
+        opacity: 0;
+      }
+
+      /* Everything the tools report is drawn on this layer, over the page. Components: brand/components.css. */
+      .layer {
+        position: fixed;
+        inset: 0;
+        z-index: var(--z-report);
+        pointer-events: none;
+        color: var(--text);
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .xray .layer {
+        opacity: 1;
+      }
+      .layer > * {
+        position: absolute;
+      }
+
+      /* The magnifier travels between spots, and dips when it picks. */
+      .loupe {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: var(--z-loupe);
+        opacity: 0;
+        scale: 0.3;
+        transition:
+          translate var(--dur-travel) var(--ease-travel),
+          opacity 0.18s,
+          scale 0.35s var(--ease-spring);
+      }
+      .loupe.is-in {
+        opacity: 1;
+        scale: 1;
+      }
+      .loupe.is-click {
+        scale: 0.86;
+        transition-duration: var(--dur-travel), 0.18s, var(--dur-press);
+      }
+
+      .seo {
+        top: 22px;
+        right: var(--gutter);
+        width: min(380px, 31vw);
+      }
+
+      .on-mouse,
+      .on-touch {
+        font-style: normal;
+      }
+      .on-touch,
+      .send,
+      .step,
+      .chip {
+        display: none;
+      }
+      /* Click or tap follows the pointer, not the screen width. */
+      @media (hover: none) and (pointer: coarse) {
+        .on-mouse {
+          display: none;
+        }
+        .on-touch {
+          display: inline;
+        }
+      }
+      /* Chrome on a phone or tablet can't install extensions, so the button sends the link on instead. */
+      .handheld #cta {
+        display: none;
+      }
+      .handheld .send {
+        display: inline-flex;
+      }
+      body:not(.xray) .layer * {
+        pointer-events: none !important;
+      }
+
+      /* Phone: the same page and the same order, one tool at a time. */
+      @media (max-width: 700px) {
+        .page {
+          display: block;
+          min-height: 0;
+          padding-top: clamp(12px, 2.7svh, 20px);
+        }
+        .hero {
+          width: auto;
+          max-width: none;
+          padding-top: 0;
+        }
+        .brand {
+          position: static;
+          margin-bottom: clamp(12px, 3.3svh, 24px);
+          font-size: 21px;
+        }
+        h1 {
+          max-width: none;
+          font-size: clamp(28px, min(10.3vw, 6.1svh), 46px);
+        }
+        .sub {
+          max-width: none;
+          margin-top: clamp(8px, 1.8svh, 14px);
+          font-size: clamp(15px, 2.6svh, 17.5px);
+        }
+        .cta {
+          gap: 14px;
+          margin-top: clamp(12px, 2.9svh, 22px);
+        }
+        .cta small {
+          max-width: 6.5em;
+          font-size: 13.5px;
+          line-height: 1.3;
+        }
+        .send {
+          padding: 13px 18px 15px;
+          font-size: 17px;
+        }
+
+        .otter-wrap {
+          right: 14px;
+          width: min(52vw, 33svh);
+        }
+        .cue {
+          right: 86%;
+          bottom: 30%;
+        }
+        .cue p {
+          margin-right: 30px;
+          rotate: -4deg;
+        }
+        .cue b {
+          font-size: 21px;
+        }
+        .cue span {
+          max-width: 8.5em;
+          font-size: 14px;
+        }
+        .cue svg {
+          width: 80px;
+          height: 62px;
+          margin-top: -4px;
+        }
+        .hint,
+        .step {
+          position: fixed;
+          left: var(--gutter);
+          right: auto;
+          bottom: 16px;
+          width: 12em;
+          font-size: 14px;
+          text-align: left;
+        }
+        /* Names the tool that is running, since the tags here have no room for words. */
+        .step {
+          display: block;
+          line-height: 1.2;
+          opacity: 0;
+          transition: opacity 0.2s;
+        }
+        .xray:not(.is-done) .step {
+          opacity: 1;
+        }
+        .step small {
+          display: block;
+          font-size: 13px;
+          color: var(--text-soft);
+        }
+        .step b {
+          font-size: 20px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+        }
+
+        .box.tag-end > .tag {
+          left: auto;
+          right: var(--end, -1.5px);
+          transform-origin: 100% 100%;
+        }
+        .box.tag-below > .tag {
+          align-items: flex-start;
+        }
+        /* A smaller magnifier, with its readout on top so it stays clear of the caption. */
+        .loupe {
+          --loupe-size: 88px;
+        }
+        .loupe code {
+          top: auto;
+          bottom: 50px;
+        }
+        .tag code {
+          line-height: 1.5;
+        }
+        /* The search result drops over the headline, runs, then folds into a chip. */
+        .reports .seo {
+          top: 10px;
+          left: 12px;
+          right: 12px;
+          width: auto;
+          transform: translateY(-115%);
+          transform-origin: 0 0;
+          pointer-events: auto;
+          transition:
+            transform 0.5s var(--ease-glide),
+            opacity 0.25s;
+        }
+        .reports .seo.is-docked {
+          transform: translate(var(--dx), var(--dy)) scale(var(--sx), var(--sy));
+          opacity: 0;
+          pointer-events: none;
+          transition:
+            transform 0.45s var(--ease-glide),
+            opacity 0.25s 0.15s;
+        }
+        .chip {
+          display: inline-flex;
+          pointer-events: auto;
+          cursor: pointer;
+          transform-origin: 0 50%;
+        }
+        .chip.is-in {
+          opacity: 1;
+          transform: none;
+        }
+        /* A 44px tap target around the 30px chip. */
+        .chip::after {
+          content: '';
+          position: absolute;
+          inset: -7px -4px;
+        }
+        .qr {
+          justify-items: end;
+          transform-origin: 100% 50%;
+        }
+        .qr svg.code {
+          width: 84px;
+          height: 84px;
+          padding: 6px;
+        }
+      }
+
+      /* The narrowest phones: a smaller, lower cue, clear of the note under the button and the left edge. */
+      @media (max-width: 360px) {
+        .cue {
+          bottom: 24%;
+        }
+        .cue b {
+          font-size: 18px;
+        }
+        .cue span {
+          max-width: 8em;
+          font-size: 13px;
+        }
+      }
+
+      /* Landscape tablets and small laptops: the cue moves above the otter, clear of the subtitle. */
+      @media (min-width: 701px) and (max-width: 1180px) and (orientation: landscape) {
+        /* Fraunces' optical size draws wider letters at this size, so the same three lines need more room. */
+        h1 {
+          max-width: 9.3em;
+        }
+        .sub {
+          max-width: 21em;
+        }
+        .cue {
+          right: 58%;
+          bottom: 82%;
+        }
+      }
+
+      /* Near-square landscape windows (a laptop browser at half width): a smaller otter, with the cue
+         above its head, so the cue stays off the headline. */
+      @media (min-width: 701px) and (max-width: 1180px) and (orientation: landscape) and (max-aspect-ratio: 4/3) {
+        .otter-wrap {
+          width: min(340px, 42svh, 30vw);
+        }
+        .sub {
+          max-width: 19em;
+        }
+        .cue {
+          right: 26%;
+          bottom: 84%;
+        }
+      }
+
+      /* Desktop and landscape: the note under the button wraps below it rather than run under the otter. */
+      @media (min-width: 701px) and (orientation: landscape) {
+        .cta {
+          max-width: calc(
+            min(var(--page-max), 100vw) - var(--gutter) - clamp(40px, 11vw, 190px) - 0.88 * min(340px, 42svh) - 16px
+          );
+        }
+      }
+
+      /* Portrait tablet: the pitch across the top, the otter low on the right, results in between. */
+      @media (min-width: 701px) and (orientation: portrait) {
+        .page {
+          align-items: start;
+          padding-top: clamp(120px, 14svh, 190px);
+        }
+        .hero {
+          max-width: 640px;
+          padding-top: 0;
+        }
+        h1 {
+          font-size: clamp(48px, min(8.4vw, 6.4svh), 76px);
+        }
+        .sub {
+          max-width: 21em;
+          font-size: clamp(19px, 2.5vw, 22px);
+        }
+        .otter-wrap {
+          right: 5vw;
+          width: min(42vw, 38svh);
+        }
+        .cue {
+          right: 86%;
+          bottom: 50%;
+        }
+      }
+      /* Portrait but close to square: there's no open water left of the otter, so the cue sits above its head. */
+      @media (min-width: 701px) and (orientation: portrait) and (min-aspect-ratio: 9/10) {
+        .sub {
+          max-width: 19em;
+        }
+        .cue {
+          right: 26%;
+          bottom: 96%;
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="grid" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true"></div>
+
+    <div class="page">
+      <header>
+        <a class="brand" href="./" aria-label="Markotter home">
+          <img src="/assets/otter-peek-small.webp" alt="" width="44" height="31" decoding="async" />
+          <span>Markotter</span>
+        </a>
+      </header>
+      <main class="hero">
+        <h1 id="h1">Handy&nbsp;marketing tools in one Chrome&nbsp;extension.</h1>
+        <p class="sub" id="sub">
+          A color picker, font finder, SEO check, UTM builder and QR code maker for whatever page
+          you’re on.
+        </p>
+        <div class="cta">
+          {
+            storeUrl ? (
+              <a class="felt" id="cta" href={storeUrl}>Add to Chrome</a>
+            ) : (
+              <span class="felt soon" id="cta">Coming soon to Chrome</span>
+            )
+          }
+          <button class="felt send" id="send" type="button">Send to my computer</button>
+          <small>No account. No tracking.</small>
+        </div>
+      </main>
+      <footer class="legal">
+        <a href="/privacy/">Privacy</a>
+      </footer>
+
+      <div class="otter-wrap">
+        <div class="cue" aria-hidden="true">
+          <p><b><i class="on-mouse">Click</i><i class="on-touch">Tap</i> the otter</b><span>to run its tools on this page</span></p>
+          <svg viewBox="0 0 130 100">
+            <path
+              pathLength="1"
+              d="M8 14C40 4 78 10 86 40C92 62 60 70 58 50C56 34 84 36 104 62C110 70 116 78 120 88"
+            />
+            <path pathLength="1" d="M119.6 70L120 88L104 81" />
+          </svg>
+        </div>
+        <p class="hint">
+          <i class="on-mouse">Click</i><i class="on-touch">Tap</i> the otter again to put the page back.
+        </p>
+        <p class="step" id="step" aria-hidden="true"></p>
+        <p class="sr-only" id="report" aria-live="polite"></p>
+        <button class="otter" id="otter" type="button" aria-pressed="false" aria-label="Run Markotter on this page">
+          <img id="otter-img" src="/assets/otter-wave.webp" alt="" width="300" height="387" fetchpriority="high" />
+        </button>
+      </div>
+    </div>
+
+    <div class="layer reports" id="layer" aria-hidden="true"></div>
+    <div class="loupe" id="loupe" aria-hidden="true">
+      <canvas id="lens"></canvas>
+      <code id="loupe-hex"></code>
+    </div>
+
+    <script>
+      import { qrMatrix } from '../lib/qr.js';
+      import sprite from '../../brand/sprite.svg?url';
+
+      const $ = (selector) => document.querySelector(selector);
+      const layer = $('#layer');
+      const otter = $('#otter');
+      const otterImg = $('#otter-img');
+      const loupe = $('#loupe');
+      const lens = $('#lens');
+      const step = $('#step');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const phone = matchMedia('(max-width: 700px)');
+      const portrait = matchMedia('(min-width: 701px) and (orientation: portrait)');
+      const report = $('#report');
+      const QUERY = [['?utm_source='], ['newsletter', true], ['&utm_medium='], ['email', true]];
+      let on = false;
+      let run = 0;
+      let parts;
+
+      const glyph = (name) => `<svg aria-hidden="true"><use href="${sprite}#g-${name}" /></svg>`;
+      const check = `<svg class="ico" aria-hidden="true"><use href="${sprite}#i-check" /></svg>`;
+      const cross = `<svg class="ico" aria-hidden="true"><use href="${sprite}#i-close" /></svg>`;
+      const toHex = (rgb) =>
+        '#' + rgb.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('').toUpperCase();
+
+      /* ---------- Reading the page, the way the extension reads any page ---------- */
+
+      function fontOf(element, brief) {
+        const style = getComputedStyle(element);
+        const family = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+        return `${family}${brief ? ' ' : ', weight '}${style.fontWeight}, ${Math.round(parseFloat(style.fontSize))}px`;
+      }
+      // Measure the lettering itself, not the block it sits in.
+      const inkBox = (element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect();
+      };
+      const around = (element, pad = 8) => {
+        const box = element.matches('h1, p') ? inkBox(element) : element.getBoundingClientRect();
+        return { left: `${box.left - pad}px`, top: `${box.top - pad}px`, width: `${box.width + pad * 2}px`, height: `${box.height + pad * 2}px` };
+      };
+
+      const rgbs = (text) => (text.match(/rgba?\([^)]*\)/g) || []).map((color) => color.match(/[\d.]+/g).map(Number));
+      const pageColor = () => rgbs(getComputedStyle(document.body).backgroundColor)[0].slice(0, 3);
+      const mix = (a, b, amount) => a.map((value, channel) => value * (1 - amount) + b[channel] * amount);
+      const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+      const insideRound = (x, y, box, radius) => {
+        if (x < box.left || x > box.right || y < box.top || y > box.bottom) return false;
+        const cx = clamp(x, box.left + radius, box.right - radius);
+        const cy = clamp(y, box.top + radius, box.bottom - radius);
+        return (x - cx) ** 2 + (y - cy) ** 2 <= radius ** 2;
+      };
+      const button = () => (document.documentElement.classList.contains('handheld') ? $('#send') : $('#cta'));
+      // The felt button, drawn from its computed style: gradient, top highlight, stitching, and the lip under it.
+      function buttonAt(x, y) {
+        const element = button();
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const [top, bottom] = rgbs(style.backgroundImage);
+        if (insideRound(x, y, box, 16)) {
+          let color = mix(top, bottom, (y - box.top) / box.height);
+          if (y - box.top < 1.5) color = mix(color, [255, 255, 255], 0.5);
+          if (box.bottom - y < 2) color = mix(color, [122, 46, 6], 0.25);
+          // The dashed stitch runs 5px inside the edge, in 4.5px dashes.
+          const sides = [x - box.left, box.right - x, y - box.top, box.bottom - y];
+          const along = sides[0] < 6.5 || sides[1] < 6.5 ? y - box.top : x - box.left;
+          const onStitch = sides.some((side) => side >= 5 && side < 6.5) && Math.min(...sides) >= 5 && along % 9 < 4.5;
+          if (onStitch && insideRound(x, y, { left: box.left + 5, right: box.right - 5, top: box.top + 5, bottom: box.bottom - 5 }, 11))
+            color = mix(color, [92, 34, 4], 0.42);
+          return color;
+        }
+        const lip = rgbs(style.boxShadow).find((color) => color.length === 3);
+        if (lip && insideRound(x, y - 3, box, 16)) return lip;
+        return null;
+      }
+      // Where the otter is drawn at rest: the image sits 19% lower than its button.
+      const otterBox = () => {
+        const box = otter.getBoundingClientRect();
+        return { left: box.left, top: box.top + box.height * 0.19, width: box.width, height: box.height };
+      };
+      let pixels;
+      // What is drawn at (x, y): the otter, over the button, over the water.
+      function colorAt(x, y, box) {
+        const back = buttonAt(x, y) || pageColor();
+        if (!pixels) {
+          const canvas = document.createElement('canvas');
+          canvas.width = otterImg.naturalWidth;
+          canvas.height = otterImg.naturalHeight;
+          const context = canvas.getContext('2d');
+          context.drawImage(otterImg, 0, 0);
+          pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+        }
+        const px = Math.floor(((x - box.left) / box.width) * pixels.width);
+        const py = Math.floor(((y - box.top) / box.height) * pixels.height);
+        if (px < 0 || py < 0 || px >= pixels.width || py >= pixels.height) return back;
+        const at = (py * pixels.width + px) * 4;
+        const alpha = pixels.data[at + 3] / 255;
+        return [0, 1, 2].map((channel) => pixels.data[at + channel] * alpha + back[channel] * (1 - alpha));
+      }
+
+      /* ---------- The magnifier: real pixels from under its centre ---------- */
+
+      const CELLS = 9;
+      const CELL = 12;
+      const STEP = 1.5;
+      const dense = Math.min(devicePixelRatio || 1, 2);
+      lens.width = lens.height = CELLS * CELL * dense;
+      const glass = lens.getContext('2d');
+      glass.scale(dense, dense);
+
+      // Draws what is under (x, y) into the lens and returns the colour at its centre.
+      function look(x, y) {
+        const box = otterBox();
+        const mid = (CELLS - 1) / 2;
+        const sum = [0, 0, 0];
+        for (let row = 0; row < CELLS; row++)
+          for (let col = 0; col < CELLS; col++) {
+            const color = colorAt(x + (col - mid) * STEP, y + (row - mid) * STEP, box);
+            glass.fillStyle = `rgb(${color.map(Math.round)})`;
+            glass.fillRect(col * CELL, row * CELL, CELL, CELL);
+            // Average the middle so one stray hair doesn't decide the colour.
+            if (Math.abs(row - mid) <= 1 && Math.abs(col - mid) <= 1) sum.forEach((_, channel) => (sum[channel] += color[channel] / 9));
+          }
+        glass.fillStyle = 'rgba(14, 43, 44, 0.1)';
+        for (let line = 1; line < CELLS; line++) {
+          glass.fillRect(line * CELL, 0, 1, CELLS * CELL);
+          glass.fillRect(0, line * CELL, CELLS * CELL, 1);
+        }
+        glass.lineWidth = 2;
+        glass.strokeStyle = 'rgba(14, 43, 44, 0.85)';
+        glass.strokeRect(mid * CELL - 1, mid * CELL - 1, CELL + 3, CELL + 3);
+        glass.strokeStyle = '#fff';
+        glass.strokeRect(mid * CELL + 1, mid * CELL + 1, CELL - 1, CELL - 1);
+        return toHex(sum);
+      }
+      function moveLoupe([x, y], glide = true) {
+        if (!glide) loupe.style.transition = 'none';
+        loupe.style.translate = `${x}px ${y}px`;
+        if (!glide) {
+          loupe.getBoundingClientRect();
+          loupe.style.transition = '';
+        }
+      }
+      function watchLoupe(id) {
+        const tick = () => {
+          if (id !== run || !loupe.classList.contains('is-in')) return;
+          const { x, y } = loupe.getBoundingClientRect();
+          $('#loupe-hex').textContent = look(x, y);
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }
+
+      /* ---------- Building what the tools report ---------- */
+
+      function add(className, html, style = {}) {
+        const element = document.createElement('div');
+        element.className = className;
+        Object.entries(style).forEach(([name, value]) => element.style.setProperty(name, value));
+        element.innerHTML = html;
+        layer.append(element);
+        return element;
+      }
+      // Segments are [text, highlighted, starts a new line].
+      function write(element, segments) {
+        element.replaceChildren(
+          ...segments.flatMap(([text, strong, wrap]) => [
+            ...(wrap && text ? [document.createElement('br')] : []),
+            Object.assign(document.createElement(strong ? 'em' : 'span'), { textContent: text }),
+          ]),
+        );
+      }
+
+      function build() {
+        layer.replaceChildren();
+        const h1 = $('#h1');
+        const sub = $('#sub');
+        const small = phone.matches;
+        const tall = portrait.matches;
+        const cta = button();
+        const ctaBox = cta.getBoundingClientRect();
+        const box = otterBox();
+        const gutter = h1.getBoundingClientRect().left;
+        // A phone has no room for the tool's name in each tag: the icon carries it.
+        const head = (name, label) => glyph(name) + (small ? '' : `<b>${label}</b>`);
+        // Counted before the tools add anything of their own to the page.
+        const images = [...document.images];
+
+        // Color picker: three colours, pinned where they are on the page
+        const pin = (at, label, kind = '') => {
+          const hex = look(...at);
+          const flip = kind === 'flip';
+          const element = add(
+            `pin ${kind}`,
+            `<span class="tag">${label ? head('color', 'Color picker') : ''}<code>${hex}</code></span>`,
+            { ...(flip ? { right: `${innerWidth - at[0]}px` } : { left: `${at[0]}px` }), top: `${at[1] - 15}px`, '--c': hex },
+          );
+          return { element, at, hex };
+        };
+        const colors = [
+          pin([box.left + box.width * 0.47, box.top + box.height * 0.1], true, 'flip'),
+          small
+            ? pin([box.left + box.width * 0.56, box.top + box.height * 0.5], false)
+            : pin([box.left + box.width * 0.6, box.top + box.height * 0.56], false),
+          // The colour a marketer actually asks about: the button's. A phone has no room beside it.
+          small
+            ? pin([gutter + 50, box.top + 88], false)
+            : pin([ctaBox.right - 10, ctaBox.top + ctaBox.height / 2], false, 'far'),
+        ];
+
+        // Font finder: the text styles on the page
+        const outline = (target, pad, className, lead, value) => {
+          const element = add(`box ${className}`, `<i class="edge"></i><span class="tag">${lead}<span class="value"></span></span>`, around(target, pad));
+          return { element, value: element.querySelector('.value'), text: value };
+        };
+        const fonts = small
+          ? [outline(h1, 6, 'tag-end', head('font'), [[fontOf(h1, true)]])]
+          : [
+              outline(h1, 8, '', head('font', 'Font finder'), [[fontOf(h1)]]),
+              outline(sub, 6, 'tag-right', '', [[fontOf(sub)]]),
+            ];
+        // Where the subtitle's font tag would run into the otter's colour tag, the headline speaks for both.
+        if (fonts[1]) {
+          write(fonts[1].value, fonts[1].text);
+          const near = fonts[1].element.querySelector('.tag').getBoundingClientRect();
+          fonts[1].value.replaceChildren();
+          const far = colors[0].element.getBoundingClientRect();
+          if (far.left < near.right + 16 && far.bottom > near.top - 8 && far.top < near.bottom + 8) fonts.pop().element.remove();
+        }
+        // On a phone the font tag lines up with the screen edge, clear of the logo.
+        if (small) fonts[0].element.style.setProperty('--end', `${inkBox(h1).right + 6 - (innerWidth - gutter)}px`);
+
+        // SEO check: what a search result for this page would show
+        const title = document.title;
+        const description = $('meta[name="description"]').content;
+        const site = $('meta[property="og:site_name"]')?.content || location.host;
+        const address = [`${location.protocol}//${location.host}`, ...location.pathname.split('/').filter(Boolean)].join(' › ');
+        const h1s = document.querySelectorAll('h1').length;
+        const missingAlt = images.filter((image) => !image.hasAttribute('alt')).length;
+        // The same four facts the extension's SEO panel leads with, and whether each one is in range.
+        const checks = [
+          ['Title', `<b data-to="${title.length}">${title.length}</b> characters`, title.length > 0 && title.length <= 60],
+          ['Description', `<b data-to="${description.length}">${description.length}</b> characters`, description.length > 0 && description.length <= 160],
+          ['H1', `${h1s} on the page`, h1s === 1],
+          ['Alt text', missingAlt ? `${missingAlt} images missing it` : 'None missing', !missingAlt],
+        ];
+        const seo = add(
+          'seo',
+          `<p class="seo-head">${glyph('seo')}SEO check</p>
+           <div class="seo-site"><img alt="" /><span><b></b><small></small></span></div>
+           <p class="seo-title"></p>
+           <p class="seo-desc"></p>
+           <ul>${checks
+             .map(([label, value, good]) => `<li class="${good ? '' : 'is-off'}">${good ? check : cross}<span class="k">${label}</span><span>${value}</span></li>`)
+             .join('')}</ul>`,
+        );
+        seo.querySelector('.seo-site img').src = $('link[rel="icon"]').href;
+        seo.querySelector('.seo-site b').textContent = site;
+        seo.querySelector('.seo-site small').textContent = address;
+        seo.querySelector('.seo-title').textContent = title;
+        seo.querySelector('.seo-desc').textContent = description;
+        // On a portrait tablet the result sits in the open water below the button, left of the otter.
+        if (tall) {
+          seo.style.left = `${gutter}px`;
+          seo.style.right = 'auto';
+          seo.style.top = `${ctaBox.bottom + 100}px`;
+          seo.style.width = `${Math.min(400, colors[0].element.getBoundingClientRect().left - gutter - 20)}px`;
+          seo.style.transformOrigin = '0 0';
+        }
+        // On a phone the result folds away into this chip; tapping the chip opens it again.
+        let chip = null;
+        if (small) {
+          const passed = checks.filter(([, , good]) => good).length;
+          chip = add('tag chip', `${glyph('seo')}${check}<span>${passed} of ${checks.length}</span>`, { left: `${gutter}px`, top: `${box.top + 34}px` });
+          chip.addEventListener('click', () => {
+            seo.classList.remove('is-docked');
+            chip.classList.remove('is-in');
+          });
+          seo.addEventListener('click', () => dock(seo, chip));
+        }
+
+        // UTM builder: the button's link, tagged
+        // On a phone the tags go onto a second line at the ampersand.
+        const query = QUERY.map((segment, index) => (small && index === 2 ? [segment[0], false, true] : segment));
+        const utm = outline(cta, 7, 'tag-below', head('utm', 'UTM builder'), query);
+        utm.value.outerHTML = '<code class="value"></code>';
+        utm.value = utm.element.querySelector('.value');
+        // Measure the finished tag once, so the QR code can sit right after it.
+        write(utm.value, query);
+        const utmTag = utm.element.querySelector('.tag');
+        const utmEnd = utm.element.offsetLeft + utmTag.offsetLeft + utmTag.offsetWidth;
+        const utmBottom = utm.element.offsetTop + utmTag.offsetTop + utmTag.offsetHeight;
+        utm.value.replaceChildren();
+
+        // QR codes: the same link as a code. Corner squares first, then the rest in batches.
+        const matrix = qrMatrix(`${location.origin}${location.pathname}?utm_source=newsletter&utm_medium=email`);
+        const size = matrix.length;
+        const batches = Array.from({ length: 8 }, () => '');
+        matrix.forEach((row, y) =>
+          row.forEach((dark, x) => {
+            if (!dark) return;
+            const corner = (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+            batches[corner ? 0 : 1 + ((x * 17 + y * 31 + x * y) % 7)] += `M${x + 1} ${y + 1}h1v1h-1z`;
+          }),
+        );
+        const qr = add(
+          'qr',
+          `<svg class="code" viewBox="0 0 ${size + 2} ${size + 2}">${batches
+            .map((path, index) => `<path data-b="${index}" d="${path}" fill="currentColor"/>`)
+            .join('')}</svg>
+           ${small && ctaBox.top + 130 > box.top ? '' : `<span class="tag">${glyph('qr')}<b>QR code</b>${small ? '' : 'for that link'}</span>`}`,
+          small
+            ? { right: `${gutter}px`, top: `${ctaBox.top - 7}px` }
+            : { left: `${utmEnd + 28}px`, top: `${(ctaBox.top - 7 + utmBottom) / 2 - 71}px` },
+        );
+        // Batch index for the fill-in delay, set through the CSSOM so the CSP needs no inline styles.
+        qr.querySelectorAll('path[data-b]').forEach((path) => path.style.setProperty('--b', path.dataset.b));
+
+        const passed = checks.filter(([, , good]) => good).length;
+        const summary = `Markotter ran its tools on this page. Colors: ${colors.map((color) => color.hex).join(', ')}. Headline font: ${fontOf(h1)}. SEO: ${passed} of ${checks.length} checks pass. UTM builder tagged the button's link with utm_source newsletter and utm_medium email, and the QR code encodes that link.`;
+        parts = { colors, fonts, seo, chip, utm, qr, small, summary };
+      }
+
+      // Folds the search result into its chip: it shrinks onto the chip's spot as it fades.
+      function dock(seo, chip) {
+        seo.style.setProperty('--dx', `${chip.offsetLeft - seo.offsetLeft}px`);
+        seo.style.setProperty('--dy', `${chip.offsetTop - seo.offsetTop}px`);
+        seo.style.setProperty('--sx', chip.offsetWidth / seo.offsetWidth);
+        seo.style.setProperty('--sy', chip.offsetHeight / seo.offsetHeight);
+        seo.classList.add('is-docked');
+        chip.classList.add('is-in');
+      }
+
+      // Everything at once: for reduced motion, and when the window is resized.
+      function reveal() {
+        const { colors, fonts, seo, chip, utm, qr } = parts;
+        colors.forEach((color) => color.element.classList.add('is-in'));
+        [...fonts, utm].forEach((box) => {
+          box.element.classList.add('is-in', 'is-tagged');
+          write(box.value, box.text);
+        });
+        seo.classList.add('is-in');
+        seo.querySelectorAll('li').forEach((item) => item.classList.add('is-in'));
+        if (chip) dock(seo, chip);
+        qr.classList.add('is-in');
+        document.body.classList.add('is-done');
+        report.textContent = parts.summary;
+      }
+
+      /* ---------- One tool at a time, in the order the page names them ---------- */
+
+      const STOP = Symbol('stop');
+      const wait = (ms, id) =>
+        new Promise((resolve, reject) => setTimeout(() => (id === run ? resolve() : reject(STOP)), ms));
+      // Runs draw(0…1) on every frame for `ms`, so the pace holds on a slow machine.
+      const over = (ms, id, draw) =>
+        new Promise((resolve, reject) => {
+          const began = performance.now();
+          const frame = (now) => {
+            if (id !== run) return reject(STOP);
+            const progress = Math.min(1, (now - began) / ms);
+            draw(progress);
+            if (progress < 1) requestAnimationFrame(frame);
+            else resolve();
+          };
+          requestAnimationFrame(frame);
+        });
+      async function type(element, segments, id, ms) {
+        const total = segments.reduce((sum, [text]) => sum + text.length, 0);
+        element.classList.add('is-typing');
+        await over(ms, id, (progress) => {
+          let left = Math.round(total * progress);
+          write(
+            element,
+            segments.map(([text, strong, wrap]) => {
+              const shown = text.slice(0, left);
+              left -= shown.length;
+              return [shown, strong, wrap];
+            }),
+          );
+        });
+        element.classList.remove('is-typing');
+      }
+      const count = (element, id) =>
+        over(400, id, (progress) => (element.textContent = Math.round(Number(element.dataset.to) * progress)));
+      const quietly = (promise) => promise.catch(() => {});
+
+      async function play(id) {
+        const { colors, fonts, seo, chip, utm, qr, small } = parts;
+        const say = (number, name) => {
+          if (small) step.innerHTML = `<small>${number} of 5</small><b>${name}</b>`;
+        };
+        say(1, 'Color picker');
+        await wait(380, id);
+
+        // Color picker
+        moveLoupe(colors[0].at, false);
+        loupe.classList.add('is-in');
+        watchLoupe(id);
+        for (const [index, color] of colors.entries()) {
+          if (index) moveLoupe(color.at);
+          await wait(index ? 470 : 320, id);
+          loupe.classList.add('is-click');
+          await wait(90, id);
+          loupe.classList.remove('is-click');
+          color.element.classList.add('is-in');
+          await wait(190, id);
+        }
+        loupe.classList.remove('is-in');
+        await wait(100, id);
+
+        // Font finder
+        say(2, 'Font finder');
+        for (const font of fonts) {
+          font.element.classList.add('is-in');
+          await wait(300, id);
+          font.element.classList.add('is-tagged');
+          quietly(type(font.value, font.text, id, 550));
+          await wait(420, id);
+        }
+
+        // SEO check
+        say(3, 'SEO check');
+        seo.classList.add('is-in');
+        await wait(small ? 480 : 300, id);
+        for (const item of seo.querySelectorAll('li')) {
+          item.classList.add('is-in');
+          const number = item.querySelector('[data-to]');
+          if (number) await count(number, id);
+          await wait(number ? 70 : 180, id);
+        }
+        if (chip) {
+          await wait(750, id);
+          dock(seo, chip);
+          await wait(380, id);
+        }
+        await wait(140, id);
+
+        // UTM builder
+        say(4, 'UTM builder');
+        utm.element.classList.add('is-in');
+        await wait(240, id);
+        utm.element.classList.add('is-tagged');
+        await type(utm.value, utm.text, id, 950);
+        await wait(260, id);
+
+        // QR codes
+        say(5, 'QR code maker');
+        qr.classList.add('is-in');
+        await wait(1000, id);
+        document.body.classList.add('is-done');
+        report.textContent = parts.summary;
+      }
+
+      function toggle() {
+        on = !on;
+        run++;
+        document.body.classList.toggle('xray', on);
+        document.body.classList.remove('is-done');
+        otter.setAttribute('aria-pressed', String(on));
+        loupe.classList.remove('is-in', 'is-click');
+        report.textContent = '';
+        if (!on) return;
+        otter.classList.add('hop');
+        build();
+        if (calm) reveal();
+        else
+          play(run).catch((error) => {
+            if (error !== STOP) throw error;
+          });
+      }
+
+      // The phone button hands the link to the share sheet, or copies it where there isn't one.
+      $('#send').addEventListener('click', async (event) => {
+        const url = location.origin + location.pathname;
+        try {
+          if (navigator.share) return await navigator.share({ title: document.title, url });
+          await navigator.clipboard.writeText(url);
+          event.currentTarget.textContent = 'Link copied';
+        } catch {
+          // Closing the share sheet is not an error.
+        }
+      });
+
+      otter.addEventListener('click', toggle);
+      // The tool readouts use Bricolage; fetch it once the page is idle so the first run doesn't flash.
+      addEventListener('load', () =>
+        (window.requestIdleCallback || setTimeout)(() => document.fonts.load('500 13px "Bricolage Grotesque"')),
+      );
+      otterImg.addEventListener('animationend', () => otter.classList.remove('hop'));
+      addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && on) toggle();
+      });
+      // The readouts are drawn where things are on screen, so redraw them when that changes.
+      let relayout = 0;
+      const redraw = () => {
+        if (!on) return;
+        run++;
+        loupe.classList.remove('is-in', 'is-click');
+        build();
+        reveal();
+      };
+      addEventListener('resize', redraw);
+      // Short windows scroll (see the CSS), which moves the page under the fixed readouts.
+      addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(relayout);
+          relayout = requestAnimationFrame(redraw);
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>
